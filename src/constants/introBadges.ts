@@ -5,7 +5,7 @@ import {
 
 type Skill = { name: string; icon?: SimpleIcon };
 
-// Skills with a brand logo show only the logo on phones (name kept for screen readers).
+// Brand logo shown next to the name where one exists.
 export const INTRO_SKILL_GROUPS: { badges: Skill[] }[] = [
   {
     badges: [
