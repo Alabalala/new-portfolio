@@ -1,33 +1,43 @@
+import { contactSchema } from "../../schemas/contactSchema";
+
 export const prerender = false;
+
+const json = (body, status) => new Response(JSON.stringify(body), { status });
 
 export const POST = async ({ request }) => {
   try {
     const data = await request.json();
-    const { name, email, message } = data;
+
+    const parsed = contactSchema.safeParse(data);
+    if (!parsed.success) {
+      return json({ success: false, error: "Invalid form data." }, 400);
+    }
+    const { name, email, message } = parsed.data;
 
     const turnstileToken = data["cf-turnstile-response"];
     const SECRET_KEY = import.meta.env.TURNSTILE_SECRET_KEY;
 
-    if (!turnstileToken) {
-      return new Response(JSON.stringify({ error: "Security validation token missing." }), {
-        status: 400,
-      });
+    if (!SECRET_KEY) {
+      console.error("TURNSTILE_SECRET_KEY is not set");
+      return json({ success: false, error: "Server error." }, 500);
     }
 
-    const cloudflareUrl = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+    if (!turnstileToken) {
+      return json({ success: false, error: "Security validation token missing." }, 400);
+    }
 
-    const verificationResponse = await fetch(cloudflareUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        secret: SECRET_KEY,
-        response: turnstileToken,
-      }),
-    });
+    const verificationResponse = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ secret: SECRET_KEY, response: turnstileToken }),
+      },
+    );
     const verificationResult = await verificationResponse.json();
 
     if (!verificationResult.success) {
-      return new Response(JSON.stringify({ success: true }), { status: 200 });
+      return json({ success: false }, 403);
     }
 
     const BOT_TOKEN = import.meta.env.TELEGRAM_BOT_TOKEN;
@@ -35,32 +45,20 @@ export const POST = async ({ request }) => {
 
     const text = `New message from portfolio! 👏\n\n👤 Name: ${name}\n✉️ Email: ${email}\n💬 Message: ${message}`;
 
-    const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-
-    const telegramResponse = await fetch(url, {
+    const telegramResponse = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: text,
-        parse_mode: "Markdown",
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: CHAT_ID, text }),
     });
 
     if (!telegramResponse.ok) {
-      const errorDetails = await telegramResponse.text();
-      console.error("TELEGRAM REJECTED IT:", errorDetails);
+      console.error("TELEGRAM REJECTED IT:", await telegramResponse.text());
       throw new Error("Telegram API failed");
     }
 
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-    });
+    return json({ success: true }, 200);
   } catch (error) {
-    return new Response(JSON.stringify({ success: false, error: error.message }), {
-      status: 500,
-    });
+    console.error("Contact API error:", error);
+    return json({ success: false, error: "Server error." }, 500);
   }
 };

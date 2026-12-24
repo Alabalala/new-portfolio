@@ -2,7 +2,7 @@
 title: "What we owe to translators and gamers"
 summary: "Did you know these two groups have a lot to do with the rise of AI?"
 date: 2026-02-23
-cover: "/blogs/translators-gamers-cover.png"
+cover: "/blogs/translators-gamers-cover.webp"
 locale: "en"
 ---
 

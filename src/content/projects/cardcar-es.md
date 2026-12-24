@@ -2,10 +2,10 @@
 title: "Carcard"
 image: "carcard"
 color: "#ffc400"
-tags: ["React", "NextJS", "Tailwind", "Firebase", "TypeScript"]
+tags: ["React", "Next.js", "Tailwind", "Firebase", "TypeScript"]
 link: "https://mycarcard.netlify.app/"
 date: 2025-05-01
-locale: "es-ES"
+locale: "es"
 ---
 
 Aplicación web para llevar el control del mantenimiento de tu coche.

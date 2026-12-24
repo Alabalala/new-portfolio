@@ -1,29 +1,31 @@
 ---
 import Link from "./Link.astro";
 
-const { demo, link, blog, blogHref, t } = Astro.props;
+const { demo, link, blog, blogHref, caseStudy, title, locale, t } = Astro.props;
+// Screen-reader-only suffix so the repeated "READ MORE" links are descriptive (also what Lighthouse's link-text audit reads).
+const srSuffix = ` ${locale === "es" ? "sobre" : "about"} ${title}`;
 
 const actions = [
   { show: demo, text: t.watchDemo, href: demo, target: "_blank", rel: "noopener" },
-  { show: blog, text: t.readBlog, href: blogHref },
+  { show: blog || caseStudy, text: t.readBlog, href: caseStudy ?? blogHref },
   { show: link, text: t.visitWebsite, href: link },
 ].filter((btn) => btn.show);
-
-const VARIANTS = ["secondary", "secondary-reversed", "tertiary"] as const;
 ---
 
-<div class="flex justify-center flex-wrap gap-3">
-  {
-    actions.map((btn, i) => {
-      return (
+{
+  actions.length > 0 && (
+    <div class="flex justify-center flex-wrap gap-3 pt-1">
+      {actions.map((btn, i) => (
         <Link
           text={btn.text}
           href={btn.href}
           target={btn.target}
           rel={btn.rel}
-          variant={VARIANTS[i] ?? "tertiary"}
-        />
-      );
-    })
-  }
-</div>
+          variant={i === 0 ? "secondary" : "tertiary"}
+        >
+          <span class="sr-only">{srSuffix}</span>
+        </Link>
+      ))}
+    </div>
+  )
+}

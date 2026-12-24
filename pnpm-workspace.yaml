@@ -1,2 +1,14 @@
 allowBuilds:
   esbuild: false
+minimumReleaseAgeExclude:
+  - path-to-regexp@6.3.0
+  - js-yaml@4.1.2 || 4.3.0 || 4.3.1 || 4.3.2
+  - smol-toml@1.7.1 || 1.8.1
+  - zod@4.6.6
+  - glob@14.0.2
+  - minimatch@11.0.1
+overrides:
+  glob@>=9.0.0 <=14.0.1: ^14.0.2
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  path-to-regexp@>=4.0.0 <6.3.0: ^6.3.0
+  zod@<4.6.6: ^4.6.6

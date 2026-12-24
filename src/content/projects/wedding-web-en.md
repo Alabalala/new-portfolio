@@ -1,19 +1,15 @@
 ---
-title: "Wedding website 1"
+title: "Wedding: Belén & Carlos"
 image: "wedding-1"
 color: "#3a110d"
-tags: ["React", "NextJS", "Tailwind", "Firebase", "TypeScript", "Playwright"]
+tags: ["React", "Next.js", "Tailwind", "Firebase", "TypeScript", "Playwright"]
 link: "https://bodabelenycarlos.netlify.app/"
 date: 2025-07-01
 locale: "en"
 ---
 
-Website for a wedding event.
+My first wedding website, with custom Tailwind and CSS animations, 3D effects and transitions. All the designs, illustrations and drawings are mine too.
 
-The website has some custom animations made with Tailwind and CSS, with 3D effects and cool transitions.
+Guests RSVP through a form that saves to Firebase, and the couple have their own dashboard with login to edit replies, create groups and organise guests.
 
-All the designs, illustrations and drawings were also made by me.
-
-There's a working form to RSVP for the wedding. The info is sent to Firebase and the couple can access, edit and delete it in a dashboard created only for them, with a login access. They can also create groups and organise guests.
-
-I used playwright to test the website's forms.
+I tested the forms with Playwright.

@@ -7,12 +7,20 @@ import vercel from "@astrojs/vercel";
 
 import mdx from "@astrojs/mdx";
 
+import sitemap from "@astrojs/sitemap";
+
 // https://astro.build/config
 export default defineConfig({
+  site: "https://www.alvaroalarcon.com",
   output: "static",
 
   vite: {
     plugins: [tailwindcss()],
+  },
+
+  markdown: {
+    shikiConfig: { theme: "github-dark-high-contrast" },
+    smartypants: false,
   },
 
   i18n: {
@@ -21,5 +29,11 @@ export default defineConfig({
   },
 
   adapter: vercel(),
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: { defaultLocale: "en", locales: { en: "en", es: "es" } },
+      filter: (page) => !/\/(thanks|privacy|privacidad|legal|aviso-legal)\/?$/.test(page),
+    }),
+  ],
 });

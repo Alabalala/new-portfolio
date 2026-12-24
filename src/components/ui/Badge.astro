@@ -1,9 +1,27 @@
 ---
-const { text, style } = Astro.props;
+import type { SimpleIcon } from "simple-icons";
+
+interface Props {
+  text: string;
+  style?: string;
+  size?: "sm" | "md";
+  icon?: SimpleIcon;
+}
+const { text, style, size = "md", icon } = Astro.props;
+const sizeClass =
+  size === "sm" ? "px-2.5 text-sm md:text-base" : "px-3 md:py-1 md:px-4 text-base md:text-lg lg:text-xl";
 ---
 
 <div
-  class={`bg-tertiary rounded-4xl text-center py-1 px-3 border ${style && style} md:py-2 md:px-5 md:text-2xl lg:text-3xl cursor-default active:rotate-9 select-none`}
+  title={icon ? text : undefined}
+  class={`bg-tertiary rounded-4xl text-center py-0.5 border ${sizeClass} ${style ?? ""} ${icon ? "flex items-center gap-1.5 max-md:h-full max-md:px-2 lg:max-xl:px-2" : ""} cursor-default select-none transition-transform duration-200 motion-safe:hover:scale-105 active:rotate-9`}
 >
-  <p class="text-white font-bebas text-md uppercase">{text}</p>
+  {
+    icon && (
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3.5 fill-white shrink-0">
+        <path d={icon.path} />
+      </svg>
+    )
+  }
+  <p class={`text-white font-bebas uppercase leading-snug ${icon ? "max-md:sr-only lg:max-xl:sr-only" : ""}`}>{text}</p>
 </div>

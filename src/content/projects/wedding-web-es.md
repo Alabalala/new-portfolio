@@ -1,19 +1,15 @@
 ---
-title: "Wedding website 1"
+title: "Boda: Belén y Carlos"
 image: "wedding-1"
 color: "#3a110d"
-tags: ["React", "NextJS", "Tailwind", "Firebase", "TypeScript", "Playwright"]
+tags: ["React", "Next.js", "Tailwind", "Firebase", "TypeScript", "Playwright"]
 link: "https://bodabelenycarlos.netlify.app/"
 date: 2025-07-01
 locale: "es"
 ---
 
-Página web para un evento de boda.
+Mi primera web de boda, con animaciones propias en Tailwind y CSS, efectos 3D y transiciones. Todos los diseños, ilustraciones y dibujos también son míos.
 
-La web incluye algunas animaciones personalizadas hechas con Tailwind y CSS, con efectos 3D y transiciones llamativas.
+Los invitados confirman asistencia con un formulario que guarda en Firebase, y la pareja tiene su propio panel con login para editar las respuestas, crear grupos y organizar a los invitados.
 
-Todos los diseños, ilustraciones y dibujos también fueron realizados por mí.
-
-Hay un formulario funcional para confirmar asistencia (RSVP) a la boda. La información se envía a Firebase y la pareja puede acceder, editar y eliminar los datos en un panel creado solo para ellos, con acceso mediante login. También pueden crear grupos y organizar a los invitados.
-
-Usé Playwright para probar los formularios de la web.
+Probé los formularios con Playwright.

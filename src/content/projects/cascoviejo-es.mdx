@@ -2,31 +2,24 @@
 title: "Casco Viejo"
 image: "cascoviejo"
 color: "#0C4A36"
-tags:
-  [
-    "Astro",
-    "React",
-    "TypeScript",
-    "Tailwind",
-    "Contentful",
-    "Google Search Console",
-    "Google Analytics",
-  ]
+tags: ["Astro", "React", "TypeScript", "Tailwind", "Contentful", "Python", "Google Search Console"]
 link: "https://cascoviejobk.es/"
-date: 2026-07-01
+date: 2026-12-08
 blog: true
 summary: |
-  Casco Viejo Bar & Kitchen es un restaurante español que acudió a mí con una web que nadie encontraba, alojada en una instalación de WordPress envejecida que nadie podía editar con seguridad. La reconstruí desde cero: nuevo design system, nuevo stack, un CMS headless que los dueños realmente podían usar, y una migración sin tiempo de inactividad que mantuvo intactos años de posicionamiento SEO.
+  Casco Viejo Bar & Kitchen es un restaurante de Talavera de la Reina donde soy el desarrollador y responsable de marketing. Todo empezó con una web que nadie encontraba, en un WordPress anticuado que nadie podía editar con seguridad, así que la reconstruí con Astro y un CMS headless que los dueños sí podían usar.
+
+  Y no me quedé ahí: la implantación de un TPV nuevo, herramientas de escandallos y horarios, un hub propio con bots de Telegram que publican en redes y actualizan la carta, y todo el marketing.
 locale: "es"
 stats:
   - label: "Posición media"
-    value: "3.9"
-  - label: "Impresiones"
-    value: "9.6"
+    value: "9,6 → 3,9"
   - label: "Clics"
-    value: "80.5k"
+    value: "80,5k"
   - label: "CTR máximo"
-    value: "8.4%"
+    value: "8,4 %"
+  - label: "Tests automáticos"
+    value: "800+"
 ---
 
 import ImageWithCaption from "../../components/ui/ImageWithCaption.astro";
@@ -41,9 +34,9 @@ import Mark from "../../components/ui/Mark.astro";
 
 Cuando el dueño del restaurante me contactó, lo primero que mencionó fue que nadie visitaba su web. Tampoco sentían que representara su marca o su identidad. Además de todo eso, no tenían control total sobre la web y tenían que andar contratando a programadores para cosas diferentes.
 
-La web estaba hosteada en WordPress, tenía todos los plugins habidos y por haber y a menudo se caía sin motivo aparente. Muchos de los enlaces estaban rotos y había páginas huérfanas o escondidas entre enlaces. Pero lo peor de todo es que la web ni siquiera estaba rankeando en Google (hablaremos después de ello). La web tenía mala performance en todas las posiciones, de acuerdo a herramientas como Lighthouse o Google Search Console.
+La web estaba alojada en WordPress, tenía todos los plugins habidos y por haber y a menudo se caía sin motivo aparente. Muchos de los enlaces estaban rotos y había páginas huérfanas o escondidas entre enlaces. Pero lo peor de todo es que la web ni siquiera estaba posicionando en Google (hablaremos después de ello). La web tenía mal rendimiento en todas las posiciones, de acuerdo a herramientas como Lighthouse o Google Search Console.
 
-El diseño era simple y estaba bien para 2015 cuando hicieron la web, pero ahora tenía un montón de colores diferentes que no tenían nada que ver con la marca; fuentes fuera de lugar, y botones, paddings, etc. con diferentes tamaños sin ton ni son… Parecía una página hecha a retales.
+El diseño era simple y estaba bien para 2015 cuando hicieron la web, pero ahora tenía un montón de colores diferentes que no tenían nada que ver con la marca; fuentes fuera de lugar, y botones, paddings, etc. con diferentes tamaños sin ton ni son. Parecía una página hecha a retales.
 
 El dueño decía que no sabía cómo usar WordPress más allá de lo más básico y que muchas veces tardaba más en averiguar dónde estaba algo que en cambiarlo.
 
@@ -61,7 +54,7 @@ Estuve investigando algunas marcas y restaurantes importantes para inspirarme y 
 
 El cliente estaba feliz con el resultado y, tras un par de reuniones para ultimar detalles, me dieron el visto bueno para desarrollar la web.
 
-<div class="flex flex-col md:flex-row gap-4">
+<div class="grid md:grid-cols-2 items-start gap-4">
   <ImageWithCaption
     src={before}
     alt="Antes: diseño web anterior"
@@ -102,7 +95,7 @@ Cuando hice las diferentes páginas, me quise asegurar de que el SEO estuviera p
   caption="Captura de pantalla de la configuración de Contentful para la web de Casco Viejo"
 />
 
-Esto era un punto crítico porque hasta recientemente, ninguna de las páginas había rankeado en Google con ninguna de las keywords relevantes para un restaurante. Tuve que investigar bastante para dar con el problema. Aunque estaban siendo indexadas por Google, ninguna página aparecía ni siquiera en las 40 primeras páginas de resultados. Todavía estoy trabajando en ello porque hay mucho que mejorar, pero hemos conseguido cambios importantes como <Mark variant="primary">reducir la posición media de 9.6 a 3.9 en mayo</Mark>. Hace poco también hemos añadido cambios importantes para solucionar algunos problemas de SEO y hemos creado nuevas páginas para nuevas keywords, así que pronto esperamos ver una mejora aun mayor.
+Esto era un punto crítico porque hasta recientemente, ninguna de las páginas había rankeado en Google con ninguna de las keywords relevantes para un restaurante. Tuve que investigar bastante para dar con el problema. Aunque estaban siendo indexadas por Google, ninguna página aparecía ni siquiera en las 40 primeras páginas de resultados. Todavía estoy trabajando en ello porque hay mucho que mejorar, pero hemos conseguido cambios importantes como <Mark variant="primary">reducir la posición media de 9,6 a 3,9 en mayo</Mark>. Hace poco también hemos añadido cambios importantes para solucionar algunos problemas de SEO y hemos creado nuevas páginas para nuevas keywords, así que pronto esperamos ver una mejora aun mayor.
 
 <ImageWithCaption
   src={chart}
@@ -120,12 +113,63 @@ Me gustaría comentar que obviamente mantuvimos todos los enlaces en la medida d
 
 El lunes llegó, la nueva web funcionaba perfectamente, el restaurante estaba lleno de nuevos QR que la gente podía escanear para ver el menú y todo funcionaba a la perfección.
 
+## **MÁS ALLÁ DE LA WEB**
+
+La web solo fue el principio. Hoy soy el desarrollador y responsable de marketing del restaurante, así que me encargo de toda su parte digital.
+
+**La web sigue creciendo.** Ahora es totalmente bilingüe (español e inglés), con datos estructurados (JSON-LD) en todas las páginas, Google Consent Mode, animaciones al hacer scroll, transiciones suaves entre páginas y un formulario de newsletter conectado a Brevo.
+
+**Un TPV nuevo.** Lideré la implantación del TPV de DISH: recogí lo que necesitaba el equipo, lo configuré con el proveedor, formé a la plantilla y tuvimos el sistema antiguo y el nuevo funcionando a la vez durante dos semanas antes del cambio.
+
+**Herramientas de escandallos y horarios.** Para la cocina y los encargados creé [Escandallio](/es/#escandallio), para saber exactamente cuánto cuesta y cuánto deja cada plato, y [Horari](/es/#horari), para organizar los turnos del personal.
+
+<h2 id="casco-hub"><strong>EL CASCO HUB</strong></h2>
+
+Esta es la parte de la que más orgulloso estoy: un hub autoalojado en un PC de oficina antiguo al que dimos una segunda vida como pequeño servidor.
+
+- **Un servidor MCP en Python** conectado a Claude como conector personalizado, para consultar los datos de marketing y planificar contenido desde un chat.
+- **Un bot de marketing en Telegram** con acceso por roles. Los borradores de las publicaciones llegan como tarjetas con botones para aprobar o rechazar, y lo aprobado se publica en Instagram, Facebook y Google Business. También programa historias y envía un resumen semanal.
+- **Un bot de la carta** con el que el equipo cambia la carta de la web escribiendo en español normal y corriente. Enseña qué va a cambiar, pide confirmación, guarda un registro de cambios y publica en Contentful. La web se actualiza en un minuto más o menos.
+- **Ayudantes de IA con límite de gasto**: un editor de horarios de apertura que entiende lenguaje natural, borradores de respuesta a reseñas, emparejar los productos de la caja con los platos de la web y comentarios breves en las tarjetas de ventas. Los números siempre los calcula el código, nunca el modelo.
+- **Más de 800 tests automáticos**, porque un restaurante no puede pararse a depurar.
+
+<figure class="flex flex-col gap-3 my-8" aria-label="Cómo encaja todo en el Casco Hub">
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">El equipo en Telegram</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Mensajes en español normal y corriente</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="grid md:grid-cols-2 gap-6 md:gap-8">
+<div class="flex flex-col gap-3">
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Bot de marketing</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Acceso por roles · tarjetas de aprobar / rechazar</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-primary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Casco Hub</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Servidor MCP en Python en un PC de oficina reciclado</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Instagram · Facebook · Google Business</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Publicaciones, historias programadas, resumen semanal</p></div>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Claude</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Conector personalizado · ayudantes de IA con límite de gasto</p></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Bot de la carta</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Botón de confirmar + registro de cambios</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Contentful</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Contenido de la carta</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Web</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Se actualiza en un minuto más o menos</p></div>
+</div>
+</div>
+<figcaption class="text-sm text-tertiary text-center">Cómo encaja todo en el Casco Hub</figcaption>
+</figure>
+
+Usé Claude Code para construirlo más rápido, y revisé y probé todo lo que se puso en marcha.
+
+## **MARKETING**
+
+También llevo el marketing: redes sociales, SEO, publicidad de pago, campañas de email y el kit de marca. Para no parar de crear contenido, monté un pequeño sistema con Python, ffmpeg y Chrome headless que convierte fotos en reels e historias con la imagen de la marca.
+
 ## **EL RESULTADO**
+
+Lo mejor es lo que ha cambiado en el día a día. <Mark variant="primary">El chef puede actualizar la carta al momento, así que los camareros ya no tienen que explicar los cambios a los clientes</Mark>, y lo que sobra de los eventos puede pasar directamente a la carta y venderse.
 
 El lanzamiento de la web fue un éxito y desde entonces ha mejorado considerablemente la experiencia de los usuarios, con menús más bonitos y fluidos que contienen fotos, alérgenos, etc. Ya no hay enlaces rotos; ahora solo unos menús claros.
 
 El día a día del cliente también mejoró tanto o más. Ahora pueden actualizar fácilmente el contenido importante de la web con un par de clics en Contentful. Les envío actualizaciones periódicas de cómo va la web y tienen control absoluto.
 
-En el lado del SEO, como ya mencioné, la posición media mejoró de un 9.6 al mínimo de 3.9 en mayo. Y esperamos seguir subiendo puestos, con nuevas keywords y una estrategia en Google Business Profile y redes sociales. Además cada vez más marcas quieren colaborar con Casco Viejo y crear contenido que enlace a su web. <Mark variant="primary">Los clics y las impresiones han crecido substancialmente también, con un CTR que llegó a su máximo en el mes más fuerte con una subida de un 8%</Mark>.
+En el lado del SEO, como ya mencioné, la posición media mejoró de un 9,6 al mínimo de 3,9 en mayo. Y esperamos seguir subiendo puestos, con nuevas keywords y una estrategia en Google Business Profile y redes sociales. Además cada vez más marcas quieren colaborar con Casco Viejo y crear contenido que enlace a su web. <Mark variant="primary">Los clics y las impresiones han crecido sustancialmente también, con un CTR que superó el 8 % en los mejores meses</Mark>.
 
 Si quieres ver más cosas de las que hago, también me encargo de sus redes sociales. <a href="https://www.instagram.com/cascoviejobk/" class="text-secondary hover:underline" target="_blank">Mira aquí</a>.

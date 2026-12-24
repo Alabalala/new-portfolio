@@ -1,0 +1,28 @@
+---
+import LegalPage from "../../components/sections/LegalPage.astro";
+const email = "alvaro.alarcon.bermejo@gmail.com";
+// TODO(owner): si facturas como autónomo, añade tu NIF en la sección "Titular" (LSSI-CE art. 10).
+---
+
+<LegalPage
+  lang="es"
+  title="Aviso legal"
+  description="Aviso legal de alvaroalarcon.com."
+  updated="22 de diciembre de 2026"
+  alternates={{ en: "/legal/", es: "/es/aviso-legal/" }}
+>
+  <h2>Titular</h2>
+  <p>Esta web es propiedad de Álvaro Alarcón, con domicilio en Talavera de la Reina (Toledo), España. Contacto: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+  <h2>Finalidad</h2>
+  <p>Es mi portfolio personal: muestra mi trabajo y mi experiencia y te permite contactar conmigo.</p>
+
+  <h2>Propiedad intelectual</h2>
+  <p>Los diseños, ilustraciones y textos de esta web son © Álvaro Alarcón salvo que se indique lo contrario. Los logotipos, marcas y nombres comerciales de clientes pertenecen a sus respectivos titulares y solo aparecen para mostrar trabajos que he realizado.</p>
+
+  <h2>Enlaces</h2>
+  <p>Esta web enlaza a sitios externos. No me hago responsable de su contenido ni de sus prácticas de privacidad.</p>
+
+  <h2>Legislación aplicable</h2>
+  <p>Este aviso se rige por la legislación española.</p>
+</LegalPage>

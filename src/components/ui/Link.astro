@@ -1,9 +1,9 @@
 ---
 import { buttonVariants } from "../../styles/tv/buttonVariants";
 
-const { text, variant, href, target, rel } = Astro.props;
+const { text, variant, href, target, rel, "aria-label": ariaLabel } = Astro.props;
 ---
 
-<a href={href} target={target} rel={rel} class={buttonVariants({ buttonVariant: variant })}
+<a href={href} target={target} rel={rel} aria-label={ariaLabel} class={buttonVariants({ buttonVariant: variant })}
   >{text}<slot /></a
 >

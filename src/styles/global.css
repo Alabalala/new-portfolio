@@ -4,6 +4,13 @@
   scroll-behavior: smooth;
 }
 
+/* keep anchored sections clear of the fixed top nav (desktop) */
+@media (min-width: 48rem) {
+  main > [id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
 body { 
     font-family: "Open sans", sans-serif;
     background-color:#567C71;
@@ -14,6 +21,7 @@ body {
     --color-primary: #567C71;
     --color-on-primary: #FFEA8C;
     --color-secondary: #E07A5F;
+    --color-secondary-strong: #A84B34; /* AA (>=4.5:1) on on-tertiary/on-secondary */
     --color-on-secondary: #FFEBD2;
     --color-tertiary: #3D405B;
     --color-on-tertiary: #F8F4EC;
@@ -26,6 +34,8 @@ body {
     --box-shadow-on-primary: 4px 4px 0px var(--color-on-primary);
     --box-shadow-on-secondary: 4px 4px 0px var(--color-on-secondary);
     --box-shadow-on-tertiary: 4px 4px 0px var(--color-on-tertiary);
+    --box-shadow-tertiary-lg: 8px 8px 0px var(--color-tertiary);
+    --box-shadow-secondary-lg: 8px 8px 0px var(--color-secondary);
     --box-shadow-error: 4px 4px 0px #9B2C2C;
 
     --animate-float: float 3s ease-in-out infinite;
@@ -36,16 +46,29 @@ body {
 }
 }
 
-.heroPath path {
-   stroke: #FFEA8C;
+/* Name lettering: each letter strokes in (staggered by --i), fills with a tiny pop. */
+.heroPath-letters path {
+  stroke: #FFEA8C;
   stroke-width: 1;
-  fill: transparent;
-  stroke-dasharray: 500;
-  stroke-dashoffset: 500;
-  animation: draw 2s linear forwards, fillFade 0.5s ease forwards 2s;
-
+  fill: #FFEA8C;
+  transform-box: fill-box;
+  transform-origin: center;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .heroPath-letters path {
+    fill: transparent;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      draw 0.6s ease-out calc(var(--i) * 45ms) forwards,
+      fillPop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms + 0.55s) forwards;
+  }
 
+  /* Hero content rises in once the name has mostly drawn; --d is the stagger step. */
+  .hero-in {
+    animation: heroIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.5s + var(--d, 0) * 80ms) both;
+  }
+}
 
 @keyframes draw {
   to {
@@ -53,15 +76,31 @@ body {
   }
 }
 
-@keyframes fillFade {
-  to {
+@keyframes fillPop {
+  0% {
+    fill: transparent;
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
     fill: #FFEA8C;
+    transform: scale(1);
+  }
+}
+
+/* starts at 0.01, not 0, so the hero text still counts as painted for LCP */
+@keyframes heroIn {
+  from {
+    opacity: 0.01;
+    transform: translateY(14px);
   }
 }
 
   @font-face {
     font-family: "Bebas Neue";
-    src: url("/fonts/BebasNeue-Regular.ttf") format("truetype");
+    src: url("/fonts/BebasNeue-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -69,7 +108,7 @@ body {
 
   @font-face {
     font-family: "Open Sans";
-    src: url("/fonts/OpenSans-VariableFont_wdth,wght.ttf") format("truetype");
+    src: url("/fonts/OpenSans-Variable.woff2") format("woff2");
     font-weight: 100 900;
     font-style: normal;
     font-display: swap;
@@ -81,12 +120,24 @@ body {
         
   }
 
-  input:focus, textarea:focus {
-    outline: 2px solid var(--color-primary);
+  input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--color-tertiary);
+    outline-offset: 2px;
   }
 
   .input-error {
     box-shadow: var(--box-shadow-error);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+
+    .animate-float,
+    .animate-pulse {
+      animation: none !important;
+    }
   }
 
   .input-error:focus {

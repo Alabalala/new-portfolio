@@ -1,6 +1,6 @@
 ---
 const { blog, locale } = Astro.props;
-const blogHref = locale === "es" ? `/es/blog/${blog.id}` : `/blog/${blog.id}`;
+const blogHref = `/blog/${blog.id}/`;
 const formattedDate = new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-US", {
   dateStyle: "long",
 }).format(blog.data.date);
@@ -8,27 +8,31 @@ const formattedDate = new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-US
 
 <a
   href={blogHref}
-  class="block max-w-[420px] h-auto transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1"
+  class="group block h-auto transition duration-300 motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-on-primary"
 >
-  <article class="bg-on-tertiary shadow-(--box-shadow-secondary) border-2 border-tertiary">
-    <div class="flex items-center justify-between px-5 pt-4">
-      <p class="text-xs uppercase tracking-[0.3em] text-secondary">Blog</p>
-      <div class="h-1 w-10 bg-secondary"></div>
-    </div>
+  <article
+    class="bg-on-tertiary shadow-(--box-shadow-secondary) border-2 border-tertiary transition-shadow duration-300 group-hover:shadow-(--box-shadow-secondary-lg) group-focus-visible:shadow-(--box-shadow-secondary-lg)"
+  >
     {
       blog.data.cover && (
-        <div class="" style={`background-color: var(--color-secondary)`}>
-          <img class="h-full object-cover" src={blog.data.cover} alt={blog.data.title} />
+        <div class="overflow-hidden" style={`background-color: var(--color-secondary)`}>
+          <img
+            class="aspect-video w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+            src={blog.data.cover}
+            alt={blog.data.title}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       )
     }
-    <div class="bg-on-tertiary p-5 flex flex-col gap-4">
+    <div class="bg-on-tertiary p-4 md:p-6 flex flex-col gap-3">
       <div class="flex flex-col gap-2">
-        <p class="text-xs uppercase tracking-[0.2em] text-secondary">{formattedDate}</p>
-        <h3 class="font-bebas text-2xl md:text-4xl text-tertiary">{blog.data.title}</h3>
+        <p class="text-sm text-tertiary/80">{formattedDate}</p>
+        <h3 class="font-bebas text-2xl md:text-3xl text-tertiary leading-none">{blog.data.title}</h3>
       </div>
 
-      <div class="md:text-xl md:leading-8 space-y-4 text-tertiary">
+      <div class="text-sm md:text-base leading-relaxed text-tertiary">
         <p>{blog.data.summary}</p>
       </div>
     </div>

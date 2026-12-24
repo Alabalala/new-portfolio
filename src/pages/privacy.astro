@@ -1,0 +1,41 @@
+---
+import LegalPage from "../components/sections/LegalPage.astro";
+const email = "alvaro.alarcon.bermejo@gmail.com";
+---
+
+<LegalPage
+  lang="en"
+  title="Privacy policy"
+  description="How this site handles the personal data you send through the contact form."
+  updated="22 December 2026"
+  alternates={{ en: "/privacy/", es: "/es/privacidad/" }}
+>
+  <p>Short version: if you write to me through the contact form, I use your details to answer you. That's it.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Álvaro Alarcón, Talavera de la Reina (Toledo), Spain. Email: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+  <h2>What data and why</h2>
+  <p>The contact form collects your <strong>name</strong>, <strong>email</strong> and <strong>message</strong>. I only use them to read and answer your enquiry.</p>
+
+  <h2>Legal basis</h2>
+  <p>Your consent when you send the form, and taking the steps you ask for before a possible contract (for example, when you ask me for a quote).</p>
+
+  <h2>How long I keep it</h2>
+  <p>Until your enquiry is answered and for as long as needed afterwards to follow up on it, and no longer than 12 months, unless we end up working together.</p>
+
+  <h2>Who else handles it</h2>
+  <ul>
+    <li><strong>Telegram</strong>: delivers the form message to me.</li>
+    <li><strong>Cloudflare Turnstile</strong>: protects the form from bots and may process your IP address and device data to do so.</li>
+    <li><strong>Vercel</strong>: hosts the site and keeps standard server logs.</li>
+  </ul>
+  <p>Some of these providers may process data outside the EU. Where that happens, the transfer is covered by the European Commission's standard contractual clauses or the EU-US Data Privacy Framework, where applicable.</p>
+  <p>I don't sell your data and I don't use it for profiling or advertising.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask for access, rectification, erasure, objection, restriction and portability, and you can withdraw your consent at any time. Just email me at <a href={`mailto:${email}`}>{email}</a>. If you think I'm not handling your data properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+
+  <h2>Cookies</h2>
+  <p>This site sets no analytics or tracking cookies. Cloudflare Turnstile may use strictly necessary technical storage for security when you use the contact form.</p>
+</LegalPage>

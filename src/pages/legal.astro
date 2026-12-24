@@ -1,0 +1,28 @@
+---
+import LegalPage from "../components/sections/LegalPage.astro";
+const email = "alvaro.alarcon.bermejo@gmail.com";
+// TODO(owner): if you invoice as an autónomo, add your NIF to the "Owner" section (LSSI-CE art. 10).
+---
+
+<LegalPage
+  lang="en"
+  title="Legal notice"
+  description="Legal notice for alvaroalarcon.com."
+  updated="22 December 2026"
+  alternates={{ en: "/legal/", es: "/es/aviso-legal/" }}
+>
+  <h2>Owner</h2>
+  <p>This website is owned by Álvaro Alarcón, based in Talavera de la Reina (Toledo), Spain. Contact: <a href={`mailto:${email}`}>{email}</a>.</p>
+
+  <h2>Purpose</h2>
+  <p>This is my personal portfolio: it shows my work and experience and lets you get in touch with me.</p>
+
+  <h2>Intellectual property</h2>
+  <p>The designs, illustrations and texts on this site are © Álvaro Alarcón unless stated otherwise. Client logos, brands and trademarks belong to their respective owners and appear only to show work I've done.</p>
+
+  <h2>Links</h2>
+  <p>This site links to external websites. I'm not responsible for their content or their privacy practices.</p>
+
+  <h2>Applicable law</h2>
+  <p>This notice is governed by Spanish law.</p>
+</LegalPage>

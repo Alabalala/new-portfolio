@@ -4,15 +4,16 @@ import Button from "./Button.astro";
 import Input from "./Input.astro";
 const { t } = Astro.props;
 const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const isEs = Astro.currentLocale === "es";
+const thanksUrl = isEs ? "/es/thanks/" : "/thanks/";
 ---
 
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline></script>
-<form id="contactForm" class="flex flex-col gap-5 mt-5">
+<form id="contactForm" class="flex flex-col gap-4">
   {
     CONTACT_FORM_INPUT.map((input) => {
       return (
         <div class="flex flex-col gap-2">
-          <label class="text-on-tertiary font-bold md:text-2xl" for={input.name}>
+          <label class="text-tertiary text-xl font-bold" for={input.name}>
             {t.contact.form[input.labelKey]}
           </label>
           <Input
@@ -20,6 +21,8 @@ const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
             inputName={input.name}
             type={input.type}
             placeholder={t.contact.form[input.placeholderKey]}
+            minLength={input.minLength}
+            maxLength={input.maxLength}
           />
           <ul
             class="error-messages p-4 bg-on-secondary font-bold text-red-950 text-xs hidden"
@@ -29,18 +32,26 @@ const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       );
     })
   }
-  <div class="cf-turnstile mt-2" data-sitekey={SITE_KEY}></div>
+  <div id="turnstile-widget" class="min-h-[65px]" data-sitekey={SITE_KEY}></div>
 
   <div
     id="global-error"
-    class="error-messages p-4 bg-on-secondary font-bold text-red-950 text-xs hidden mb-4"
+    class="error-messages p-4 bg-on-secondary font-bold text-red-950 text-xs hidden"
   >
   </div>
   <Button type="submit" variant="on-secondary" text={t.contact.form.CTA} />
+  <p class="text-sm text-black">
+    {t.contact.form.privacyNote}{" "}
+    <a
+      class="underline decoration-2 underline-offset-4 hover:text-tertiary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary"
+      href={isEs ? "/es/privacidad/" : "/privacy/"}>{t.contact.form.privacyLink}</a
+    >.
+  </p>
 </form>
 
-<script define:vars={{ validationMessages: t.contact.validation }}>
+<script define:vars={{ validationMessages: t.contact.validation, thanksUrl }}>
   window.__VALIDATION_MESSAGES__ = validationMessages;
+  window.__THANKS_URL__ = thanksUrl;
 </script>
 
 <script>
@@ -49,10 +60,31 @@ const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   declare global {
     interface Window {
       __VALIDATION_MESSAGES__: any;
+      __THANKS_URL__: string;
     }
   }
 
   const form = document.getElementById("contactForm") as HTMLFormElement;
+
+  // Load Turnstile only when the form gets close to the viewport (keeps it off the critical path).
+  const widget = document.getElementById("turnstile-widget");
+  if (widget) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        (window as any).__onTurnstileLoad = () =>
+          (window as any).turnstile.render(widget, { sitekey: widget.dataset.sitekey, size: "flexible" });
+        const script = document.createElement("script");
+        script.src =
+          "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onTurnstileLoad";
+        script.async = true;
+        document.head.appendChild(script);
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(widget);
+  }
   const errorMessagesContainers = document.querySelectorAll<HTMLElement>(".error-messages");
   errorMessagesContainers.forEach((container) => (container.innerHTML = ""));
   const inputs = document.querySelectorAll("input, textarea") as NodeListOf<HTMLInputElement>;
@@ -105,11 +137,10 @@ const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         });
 
         if (response.ok) {
-          window.location.href = "https://www.alvaroalarcon.com/thanks";
+          window.location.href = window.__THANKS_URL__;
         } else {
           const serverErrorMsg =
-            window.__VALIDATION_MESSAGES__["serverError"] ||
-            "No pudimos conectarnos al servidor. Por favor, inténtalo de nuevo más tarde.";
+            window.__VALIDATION_MESSAGES__.serverError;
           const globalErrorBox = document.getElementById("global-error");
           if (globalErrorBox) {
             globalErrorBox.textContent = serverErrorMsg;
@@ -118,8 +149,7 @@ const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         }
       } catch (error) {
         const serverErrorMsg =
-          window.__VALIDATION_MESSAGES__["serverError"] ||
-          "No pudimos conectarnos al servidor. Por favor, inténtalo de nuevo más tarde.";
+          window.__VALIDATION_MESSAGES__.serverError;
         const globalErrorBox = document.getElementById("global-error");
         if (globalErrorBox) {
           globalErrorBox.textContent = serverErrorMsg;
@@ -134,7 +164,7 @@ const SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       const currentInputValidation = contactSchema.pick({ [input.name]: true } as any);
       const result = currentInputValidation.safeParse({ [input.name]: input.value });
       if (!result.success) {
-        const messageKey = result.error.errors[0].message;
+        const messageKey = result.error.issues[0].message;
         const message = window.__VALIDATION_MESSAGES__[messageKey] || messageKey;
         input.classList.add("input-error");
         const ul = document.getElementById(`${input.name}-ul`);

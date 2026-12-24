@@ -2,7 +2,7 @@
 title: "Ditch the inbox, use Telegram - A guide"
 summary: "Want to learn how to set up Telegram as your contact form receiver? Here's how."
 date: 2026-05-15
-cover: "/blogs/form-to-telegram/cover.png"
+cover: "/blogs/form-to-telegram/cover.webp"
 locale: "en"
 ---
 
@@ -47,7 +47,7 @@ Time to go to your codebase.
 
 Create an env file if you don't already have one and add 2 variables with the info you saved earlier:
 
-```env
+```bash
 TELEGRAM_BOT_TOKEN=your_token_here
 TELEGRAM_CHAT_ID=your_chat_id_here
 ```
@@ -162,4 +162,4 @@ Yes. As long as you keep your secrets safe, this setup is highly secure because 
 No. `CHAT_ID` is unique to your conversation. When the website triggers the message, Telegram delivers it straight to you.
 
 **Is there a limit to how many messages my contact form can send per day?**  
-Yes, but it's quite high — around 20 messages per minute. For a contact form this is effectively irrelevant in normal use.
+Yes, but it's quite high, around 20 messages per minute. For a contact form this is effectively irrelevant in normal use.

@@ -7,16 +7,16 @@ const isLocalAsset = typeof src !== "string";
 <figure class="flex flex-col gap-2">
   {
     isLocalAsset ? (
-      <Image src={src as ImageMetadata} alt={alt} class={`rounded-lg shadow-lg ${className}`} />
+      <Image src={src as ImageMetadata} alt={alt} class={`border-2 border-tertiary shadow-(--box-shadow-tertiary) ${className ?? ""}`} />
     ) : (
       <img
         src={src as string}
         alt={alt}
         width={width}
         height={height}
-        class={`rounded-lg shadow-lg ${className}`}
+        class={`border-2 border-tertiary shadow-(--box-shadow-tertiary) ${className ?? ""}`}
       />
     )
   }
-  {caption && <figcaption class="text-sm text-tertiary/70 text-center">{caption}</figcaption>}
+  {caption && <figcaption class="text-sm text-tertiary text-center">{caption}</figcaption>}
 </figure>
