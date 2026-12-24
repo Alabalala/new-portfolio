@@ -2,33 +2,15 @@
 title: "Regafy"
 image: "regafy"
 color: "#D6C2E0"
-tags:
-  [
-    "React",
-    "NextJS",
-    "TypeScript",
-    "Tailwind",
-    "Supabase",
-    "React Hook Form",
-    "Zod",
-    "Zustand",
-    "next-intl",
-    "Figma",
-  ]
+tags: ["Next.js", "React", "TypeScript", "Supabase", "Tailwind", "PWA", "Vitest"]
 link: "https://regafy.netlify.app/"
-date: 2026-06-01
+date: 2026-12-07
 locale: "en"
-demo: "videos/demo-regafy.webm"
+demo: "/videos/demo-regafy.webm"
 ---
 
-Ever felt like you never know what to give someone as a gift? I've been there. And that's why I made this app.
+Ever felt like you never know what to give someone? That's why I made Regafy: a social gifting app where you share wishlists and your friends reserve gifts in secret.
 
-The idea behing Regafy is simple: to share gift wish lists with friends and see what your friends are looking for.
+Version 2 made it a full app: groups and events, secret-friend draws done on the server, chip-ins, push reminders, greeting cards the whole group can sign and Caddy, an animated mascot.
 
-But that's not all. You can create events, invite friends, create secret gift exchanges and much more!
-
-The app has i18n support with English and Spanish and dark mode.
-
-The app is built with Next.js, React and Typescript and Supabase for the backend. I used Zustand for state management and React Hook Form for form handling.
-
-You need to sign up to use the app, but you can also watch the short demo video or contact me for a dummy account.
+Hardened for launch with GDPR export and delete, Turnstile, Sentry, nightly backups and Vitest tests. Watch the demo or ask me for a test account.

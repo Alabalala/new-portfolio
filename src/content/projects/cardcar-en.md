@@ -3,7 +3,7 @@ title: "Carcard"
 image: "carcard"
 locale: "en"
 color: "#ffc400"
-tags: ["React", "NextJS", "Tailwind", "Firebase", "TypeScript"]
+tags: ["React", "Next.js", "Tailwind", "Firebase", "TypeScript"]
 link: "https://mycarcard.netlify.app/"
 date: 2025-05-01
 ---

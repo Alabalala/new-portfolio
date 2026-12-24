@@ -2,31 +2,24 @@
 title: "Casco Viejo"
 image: "cascoviejo"
 color: "#0C4A36"
-tags:
-  [
-    "Astro",
-    "React",
-    "TypeScript",
-    "Tailwind",
-    "Contentful",
-    "Google Search Console",
-    "Google Analytics",
-  ]
+tags: ["Astro", "React", "TypeScript", "Tailwind", "Contentful", "Python", "Google Search Console"]
 link: "https://cascoviejobk.es/"
-date: 2026-07-01
+date: 2026-12-08
 blog: true
 summary: |
-  Casco Viejo Bar & Kitchen is a Spanish restaurant that came to me with a website nobody could find, hosted on an ageing WordPress setup that nobody could safely edit. I rebuilt it from the ground up: new design system, new stack, a headless CMS the owners could actually use, and a zero-downtime migration that kept years of SEO equity intact.
+  Casco Viejo Bar & Kitchen is a restaurant in Talavera de la Reina where I'm the developer and marketing lead. It started with a website nobody could find, on an ageing WordPress setup nobody could safely edit, so I rebuilt it with Astro and a headless CMS the owners could actually use.
+
+  Then I kept going: a new POS rollout, cost and rota tools, a self-hosted hub with Telegram bots that publish posts and update the menu, and all the marketing.
 locale: "en"
 stats:
   - label: "Avg. position"
-    value: "3.9"
-  - label: "Impressions"
-    value: "9.6"
+    value: "9.6 → 3.9"
   - label: "Clicks"
     value: "80.5k"
   - label: "Peak CTR"
     value: "8.4%"
+  - label: "Automated tests"
+    value: "800+"
 ---
 
 import ImageWithCaption from "../../components/ui/ImageWithCaption.astro";
@@ -34,7 +27,6 @@ import before from "../../assets/projects/casco/casco-study-case-before.png";
 import after from "../../assets/projects/casco/casco-study-case-after.png";
 import chart from "../../assets/projects/casco/casco-study-case-chart.png";
 import contentful from "../../assets/projects/casco/casco-study-case-contentful.png";
-import schema from "../../assets/projects/casco/casco-study-case-schemas.png";
 import figma from "../../assets/projects/casco/casco-study-case-figma.png";
 import Mark from "../../components/ui/Mark.astro";
 
@@ -42,9 +34,9 @@ import Mark from "../../components/ui/Mark.astro";
 
 When the restaurant owner contacted me, the first thing they mentioned was no one was visiting their website. They didn't feel like it represented their brand or their identity. On top of that, they didn't have full control of it and had to hire different devs for different things in the last few years.
 
-The website was hosted in WordPress, it had every possible plugin and a lot of times it went offline for no reason. Many links were broken and some pages were orphaned or hidden deep in links. But the worst part is that it wasn't ranking on Google (we'll talk more in detail about this later). The website had a really bad performance score across the table according to tools like Lighthouse or Google's Search Console.
+The website was built on WordPress, it had every possible plugin and a lot of times it went offline for no reason. Many links were broken and some pages were orphaned or hidden deep in links. But the worst part is that it wasn't ranking on Google (we'll talk more in detail about this later). The website had a really bad performance score across the board according to tools like Lighthouse or Google's Search Console.
 
-The design was simple, and nice when it was done in 2015, but by then it had a lot of different colours that didn't match the brand; fonts that were out of place, and buttons, paddings, etc. with different sizes for no reason… It was a bit of a patchwork.
+The design was simple, and nice when it was done in 2015, but by then it had a lot of different colours that didn't match the brand; fonts that were out of place, and buttons, paddings, etc. with different sizes for no reason. It was a bit of a patchwork.
 
 The owner claimed that they didn't really know how to use WordPress apart from the basics and that a lot of times it took them longer to figure out where something was than to change it.
 
@@ -62,7 +54,7 @@ I researched some big restaurants and brands to get some inspiration, and aligne
 
 The client was happy with the result, and after a few meetings to finish the final details, I got the green light to start building the website.
 
-<div class="flex flex-col md:flex-row gap-4">
+<div class="grid md:grid-cols-2 items-start gap-4">
   <ImageWithCaption
     src={before}
     alt="Before of the Casco Viejo website"
@@ -95,7 +87,7 @@ One of the main pain-points the client had mentioned was the lack of a proper on
 
 I set up a new project, new content types, validations, etc. and I created an account for one of the owners. I created the different pages needed for the menus (lunch/dinner, breakfast, drinks) and connected them to Contentful. I also used Contentful for the different image galleries around the website, so they could update them accordingly. This was one of their favourite features, one that saved them hours of work and headaches.
 
-When creating the different pages, I wanted to make sure they were SEO-perfect, sharable, and AI-friendly, so I made sure to add all the different tags, schemas and instructions for bots and LLMs possible.
+When creating the different pages, I wanted to make sure they were SEO-perfect, shareable, and AI-friendly, so I made sure to add all the different tags, schemas and instructions for bots and LLMs possible.
 
 <ImageWithCaption
   src={contentful}
@@ -117,11 +109,62 @@ They already had a service for booking (Dish Reservation), so I connected it to 
 
 When the website was done and ready, it was time for the migration. The process was smooth. We did it at night and on a Sunday to make sure no customers were trying to access the website. I got the old WordPress website offline, changed the domain to my name, uploaded the website to Netlify and pointed it to their domain.
 
-I want to mention here that we of course kept all the original links as much as possible so that Google wouldn't get confused and to not lose whatever backlinks they had. There were also a bunch of junk links left over from a hack years earlier that the owner didn't even know existed. I made sure those were gone for good. For the pages we did change the link for, I redirected to the new ones so that the user experience was seamless.
+I want to mention here that we of course kept all the original links as much as possible so that Google wouldn't get confused and to not lose whatever backlinks they had. There were also a bunch of old junk links that the owner didn't even know existed. I made sure those were gone for good. For the pages we did change the link for, I redirected to the new ones so that the user experience was seamless.
 
 Monday, the new website was up and running, the restaurant full of QR codes for people to scan and see the menu and everything working as it should.
 
+## **BEYOND THE WEBSITE**
+
+The website was only the beginning. Today I'm the restaurant's developer and marketing lead, so I look after its whole digital side.
+
+**The website keeps growing.** It's now fully bilingual (Spanish and English), with structured data (JSON-LD) on every page, Google Consent Mode, scroll animations, smooth page transitions and a newsletter signup connected to Brevo.
+
+**A new POS.** I led the rollout of the DISH POS system: I gathered the team's requirements, set it up with the vendor, trained the staff and ran the old and new systems side by side for two weeks before switching over.
+
+**Cost and rota tools.** For the kitchen and the managers I built [Escandallio](/#escandallio), to know exactly what each dish costs and earns, and [Horari](/#horari), to plan staff rotas.
+
+<h2 id="casco-hub"><strong>THE CASCO HUB</strong></h2>
+
+This is the part I'm proudest of: a self-hosted hub running on an old office PC we gave a second life as a small server.
+
+- **A Python MCP server** connected to Claude as a custom connector, so we can check marketing data and plan content from a chat.
+- **A Telegram marketing bot** with role-based access. Post drafts arrive as cards with approve and reject buttons, and approved posts are published to Instagram, Facebook and Google Business. It also schedules stories and sends a weekly summary.
+- **A menu bot** that lets staff edit the website menu in plain Spanish. It shows what will change, asks for confirmation, keeps an audit log and publishes to Contentful. The website rebuilds in about a minute.
+- **AI helpers with cost limits**: an opening-hours editor that understands plain Spanish, drafts for review replies, matching till products to dishes on the website and short comments on sales cards. The numbers always come from code, never from the model.
+- **800+ automated tests**, because a restaurant can't stop to debug.
+
+<figure class="flex flex-col gap-3 my-8" aria-label="How the Casco Hub fits together">
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Staff on Telegram</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Messages in plain Spanish</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="grid md:grid-cols-2 gap-6 md:gap-8">
+<div class="flex flex-col gap-3">
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Marketing bot</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Role-based access · approve / reject cards</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-primary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Casco Hub</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Python MCP server on an old office PC</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Instagram · Facebook · Google Business</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Posts, scheduled stories, weekly summary</p></div>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Claude</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Custom connector · AI helpers with cost limits</p></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Menu bot</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Confirm button + audit log</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Contentful</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Menu content</p></div>
+<p class="font-bebas text-2xl text-center text-secondary-strong" aria-hidden="true">↓</p>
+<div class="border-2 border-tertiary bg-on-tertiary shadow-(--box-shadow-tertiary) px-3 py-2 text-center"><p class="font-bebas text-xl md:text-2xl leading-tight">Website</p><p class="text-xs md:text-sm text-tertiary/80 leading-snug">Rebuilds in about 1 minute</p></div>
+</div>
+</div>
+<figcaption class="text-sm text-tertiary text-center">How the Casco Hub fits together</figcaption>
+</figure>
+
+I used Claude Code to build it faster, and I reviewed and tested everything that went live.
+
+## **MARKETING**
+
+I also run the marketing: social media, SEO, paid ads, email campaigns and the brand kit. To keep content flowing, I built a small pipeline with Python, ffmpeg and headless Chrome that turns photos into branded reels and stories.
+
 ## **THE RESULT**
+
+The best part is what changed day to day. <Mark variant="primary">The chef can update the menu instantly, so waiters no longer have to explain changes to guests</Mark>, and leftover items from events can go straight onto the menu and be sold.
 
 The website launch was a success, but since then it has greatly improved the customers' experience, with nicer, smoother menus that contain pictures, allergens, etc. No more broken links; now only clear menus.
 
