@@ -18,6 +18,11 @@ import {
   POSE_POINT_RIGGED,
 } from "./meArt";
 
+interface Props {
+  /** Force a mood for the whole page view (e.g. the 404 keeps him angry). */
+  mood?: "angry";
+}
+const { mood } = Astro.props;
 const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
@@ -31,8 +36,11 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
   stroke-linejoin="round"
   xmlns="http://www.w3.org/2000/svg"
   role="img"
-  aria-label="Illustrated self-portrait giving a thumbs-up"
+  aria-label={mood === "angry"
+    ? "Illustrated self-portrait, arms crossed and frowning"
+    : "Illustrated self-portrait giving a thumbs-up"}
   data-me
+  data-me-mood={mood}
 >
   <defs>
     <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
@@ -329,6 +337,8 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     private face: Record<string, string> = {};
     private clock: Timeline;
     private mood: Mood = "ok";
+    /** Mood he cools off back to ("angry" when the page forces it, see data-me-mood). */
+    private home: Mood = "ok";
     private transitioning = false;
     private queued: Mood | null = null;
     private hold: Timeline | null = null;
@@ -390,6 +400,10 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
       this.startHold();
       this.listen();
       this.restartSleepTimer();
+      if (svg.dataset.meMood === "angry") {
+        this.home = "angry";
+        this.provoke();
+      }
     }
 
     // ---------- plumbing ----------
@@ -424,7 +438,7 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     /** Highest priority: anger. Any provocation (re)starts the cool-off timer. */
     provoke() {
       this.cancel("spell", "pointRelease");
-      this.after("cool", ANGRY_COOLDOWN_S, () => this.goTo("ok"));
+      this.after("cool", ANGRY_COOLDOWN_S, () => this.goTo(this.home));
       this.goTo("angry");
     }
     /** Lower-priority requests are ignored while he is (or is about to be) angry. */
@@ -673,7 +687,7 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         this.grumble(loop, 1.4);
         loop.to({}, { duration: 2 }, 0);
         hold.add(loop, 0);
-        if (!this.timers.cool) this.after("cool", ANGRY_COOLDOWN_S, () => this.goTo("ok"));
+        if (!this.timers.cool) this.after("cool", ANGRY_COOLDOWN_S, () => this.goTo(this.home));
       } else if (this.mood === "whistle") {
         this.whistle(hold);
       } else if (this.mood === "sleepy") {
@@ -1239,7 +1253,21 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
   }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
+  if (reduceMotion) {
+    // No animation: a forced angry mood is applied as a static pose + face.
+    document.querySelectorAll<SVGSVGElement>('svg[data-me-mood="angry"]').forEach((svg) => {
+      svg.querySelectorAll<SVGGElement>("[data-me-pose]").forEach((g) =>
+        g.setAttribute("visibility", g.dataset.mePose === "angry" ? "visible" : "hidden"),
+      );
+      const set = (el: string, d: string) =>
+        svg.querySelector(`[data-me-el="${el}"]`)?.setAttribute("d", d);
+      set("browL", BROW_ANGRY.L);
+      set("browR", BROW_ANGRY.R);
+      set("grin", FROWN_GRIN);
+      set("tongue", FROWN_TONGUE);
+      svg.querySelector<SVGPathElement>('[data-me-el="tongue"]')?.style.setProperty("opacity", "0");
+    });
+  } else {
     document.querySelectorAll<SVGSVGElement>("svg[data-me]").forEach((svg) => {
       // expose for debugging/automation
       (svg as SVGSVGElement & { meCharacter?: MeCharacter }).meCharacter = new MeCharacter(svg);
