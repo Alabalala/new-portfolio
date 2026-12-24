@@ -1,0 +1,253 @@
+---
+import en from "../../i18n/en";
+import es from "../../i18n/es";
+
+interface Props {
+  lang: "en" | "es";
+  isHome: boolean;
+  alternates?: { en: string; es: string };
+}
+
+const { lang, isHome, alternates } = Astro.props;
+const t = (lang === "es" ? es : en).nav;
+const base = lang === "es" ? "/es/" : "/";
+const prefix = isHome ? "" : base;
+const links = [
+  ["about-me", t.about],
+  ["experience", t.experience],
+  ["projects", t.projects],
+  ["blogs", t.blog],
+  ["contact", t.contact],
+] as const;
+const other = lang === "es" ? "en" : "es";
+const switchHref = alternates?.[other] ?? (other === "es" ? "/es/" : "/");
+const langs = ["en", "es"] as const;
+---
+
+<nav
+  aria-label={t.label}
+  data-site-nav
+  data-hidden
+  class="site-nav fixed z-50 bottom-4 inset-x-4 md:bottom-auto md:top-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 bg-tertiary border border-on-tertiary/25 shadow-(--box-shadow-on-primary)"
+>
+  <span class="sticker" data-nav-sticker aria-hidden="true"></span>
+  <ul class="flex items-center justify-between md:justify-center gap-0.5 md:gap-1.5 px-1 md:px-3 py-1">
+    {
+      links.map(([id, label]) => (
+        <li>
+          <a
+            href={`${prefix}#${id}`}
+            data-nav-id={isHome ? id : undefined}
+            class="nav-link relative z-10 block px-1 md:px-2 py-1.5 font-bebas text-lg md:text-xl text-on-tertiary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
+          >
+            <span class="roll">
+              <span>{label}</span>
+              <span aria-hidden="true">{label}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+    <li class="md:ml-1">
+      <div class="lang" data-cur={lang}>
+        <span class="knob" aria-hidden="true"></span>
+        {
+          langs.map((l) =>
+            l === lang ? (
+              <span class="seg is-current" aria-current="true">
+                <span class="sr-only">{t.currentLang} </span>
+                {l.toUpperCase()}
+              </span>
+            ) : (
+              <a
+                class="seg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
+                href={switchHref}
+                hreflang={l}
+                lang={l}
+                aria-label={t.switchLabel}
+              >
+                {l.toUpperCase()}
+              </a>
+            ),
+          )
+        }
+      </div>
+    </li>
+  </ul>
+</nav>
+
+<style>
+  .site-nav {
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .site-nav[data-hidden] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Text roll: two stacked copies, the yellow one rolls in from below on hover/focus. */
+  .roll {
+    display: block;
+    height: 1.1em;
+    line-height: 1.1;
+    overflow: hidden;
+  }
+  .roll > span {
+    display: block;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .roll > span + span {
+    color: var(--color-on-primary);
+  }
+  .nav-link:hover .roll > span,
+  .nav-link:focus-visible .roll > span {
+    transform: translateY(-100%);
+  }
+
+  /* Active section: one yellow sticker that slides behind the current link. */
+  .nav-link[aria-current] .roll > span {
+    color: var(--color-tertiary);
+  }
+  .sticker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: var(--color-on-primary);
+    box-shadow: 2px 2px 0 var(--color-secondary);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.2s;
+  }
+
+  /* Language toggle: EN | ES with a sticker knob behind the current one. */
+  .lang {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid color-mix(in srgb, var(--color-on-tertiary) 40%, transparent);
+  }
+  .seg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 0.3rem 0.4rem 0.2rem;
+    font-family: var(--font-bebas);
+    font-size: 1.125rem;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-on-tertiary);
+    transition: color 0.2s;
+  }
+  @media (min-width: 48rem) {
+    .seg {
+      font-size: 1.25rem;
+      padding-inline: 0.5rem;
+    }
+  }
+  .seg.is-current {
+    color: var(--color-tertiary);
+  }
+  a.seg:hover,
+  a.seg:focus-visible {
+    color: var(--color-on-primary);
+  }
+  .knob {
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    width: calc(50% - 4px);
+    background: var(--color-on-primary);
+    box-shadow: 2px 2px 0 var(--color-secondary);
+    transform: none;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lang[data-cur="es"] .knob {
+    left: calc(50% + 2px);
+  }
+  .lang[data-cur="en"]:has(a.seg:hover, a.seg:focus-visible) .knob {
+    transform: translateX(4px);
+  }
+  .lang[data-cur="es"]:has(a.seg:hover, a.seg:focus-visible) .knob {
+    transform: translateX(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav,
+    .roll > span,
+    .sticker,
+    .seg,
+    .knob {
+      transition: none;
+    }
+    .nav-link:hover .roll > span,
+    .nav-link:focus-visible .roll > span {
+      transform: none;
+    }
+    .nav-link:hover .roll > span:first-child,
+    .nav-link:focus-visible .roll > span:first-child {
+      color: var(--color-on-primary);
+    }
+    .nav-link[aria-current]:hover .roll > span:first-child {
+      color: var(--color-tertiary);
+    }
+    .lang .knob {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>("[data-site-nav]");
+  if (nav) {
+    // Hidden until ~60% of the hero (or 200px on pages without one) has scrolled by.
+    const hero = document.getElementById("top");
+    const update = () => {
+      const past = hero ? hero.offsetHeight * 0.6 : 200;
+      nav.toggleAttribute("data-hidden", window.scrollY < past);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+
+    // Home only: mark the section crossing the middle of the viewport and slide the sticker to it.
+    const links = nav.querySelectorAll<HTMLAnchorElement>("[data-nav-id]");
+    const sticker = nav.querySelector<HTMLElement>("[data-nav-sticker]")!;
+    let current: HTMLAnchorElement | null = null;
+    const place = () => {
+      if (!current) return void (sticker.style.opacity = "0");
+      const li = current.parentElement!;
+      sticker.style.width = `${current.offsetWidth}px`;
+      sticker.style.height = `${current.offsetHeight}px`;
+      sticker.style.transform = `translate(${li.offsetLeft}px, ${li.offsetTop}px)`;
+      sticker.style.opacity = "1";
+    };
+    window.addEventListener("resize", () => (update(), place()), { passive: true });
+
+    if (links.length) {
+      const ids = new Map<Element, string>();
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            links.forEach((a) => {
+              const on = a.dataset.navId === ids.get(e.target);
+              if (on) (a.setAttribute("aria-current", "true"), (current = a));
+              else a.removeAttribute("aria-current");
+            });
+            place();
+          }
+        },
+        { rootMargin: "-45% 0px -54% 0px" },
+      );
+      links.forEach((a) => {
+        let s = document.getElementById(a.dataset.navId!);
+        // #contact is a thin divider above its section: watch the section itself
+        if (s && s.offsetHeight < 40 && s.nextElementSibling) s = s.nextElementSibling as HTMLElement;
+        if (s) (ids.set(s, a.dataset.navId!), io.observe(s));
+      });
+    }
+  }
+</script>
