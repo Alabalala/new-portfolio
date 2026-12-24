@@ -3,100 +3,67 @@ title: "Horari"
 image: "horari"
 locale: "en"
 color: "#A9A9A9"
-tags:
-  [
-    "Electron",
-    "SQLite (better-sqlite3)",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "Lucide React",
-    "date-fns",
-    "jspdf",
-    "html2canvas",
-    "Hello Pangea DnD",
-    "More...",
-  ]
+tags: ["Electron", "React", "TypeScript", "SQLite", "Tailwind", "jsPDF", "Trae"]
 link: "https://github.com/Alabalala/horari"
 blog: true
 summary: |
-  Horari is a simple app for Windows (Electron) that lets you create and manage shifts for different employees/departments.
+  Horari is a simple Windows app (Electron) to create and manage shifts for different employees and departments.
 
-  To build this project, I used a next-gen development stack led by TRAE (AI-native IDE).
-
-  My goal? Demonstrate how modern AI can act as a force multiplier for a software developer.
+  An early, deliberate experiment from January 2026, before agentic coding went mainstream: I defined the problem, planned the features, reviewed every change and tested everything, while an agent in TRAE did the typing. The result: an MVP in three days.
 date: 2026-01-24
 stats:
   - label: "Days to MVP"
     value: "3"
   - label: "Total prompts"
     value: "90"
-  - label: "Manual code"
-    value: "< 20 lines"
 ---
 
-**Horari** is a modern, efficient, and local-first weekly scheduling application designed to streamline employee shift management. It provides a clean, visual interface for managing staff schedules and generating professional print-ready exports.
+_Built in January 2026, before agentic coding went mainstream._
 
-## 🤖 **Built with AI & Trae**
+**Horari** is a local-first weekly scheduling app for Windows that takes the pain out of managing employee shifts: a clean, visual planner and print-ready exports.
 
-> This entire application was architected and built using **Trae**, an adaptive AI IDE. From the initial concept to the final production build, every line of code was crafted through the collaboration between me and Trae's AI agent.
+## The experiment
 
-## ✨ **Features**
+A client got in touch: they were running their shifts from an Excel file, copying and pasting all day while the formulas kept breaking. They needed a small Windows app. At the same time I had just downloaded TRAE, an AI-native IDE, and I'd never let an agent build a whole app. Perfect timing to find out how far that could go, and to finally try Electron.
 
-- **Visual Scheduler**: Intuitive drag-and-drop interface for managing weekly shifts.
-- **Employee Management**: comprehensive staff database with color-coding.
-- **Professional Exports**: Generate high-quality PDF and PNG schedules optimized for printing (featuring "Blue Line" shift visualization).
-- **Smart Shift Handling**: Seamless support for cross-day shifts (e.g., night shifts) and overlap validation.
-- **Local Data**: Secure, offline-first data storage using SQLite.
-- **Auto-Updates**: Integrated auto-update mechanism via GitHub Releases.
-
-## 🛠️ **Technology Stack**
-
-Horari is built with a modern, robust stack ensuring performance and maintainability:
-
-- **Core**: [Electron](https://www.electronjs.org/) (v39)
-- **Frontend**: [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/) concepts
-- **Database**: [SQLite](https://www.sqlite.org/) (via `better-sqlite3`)
-- **Export Engine**: `html2canvas` + `jspdf` for pixel-perfect rendering
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Build Tool**: [Electron Vite](https://electron-vite.org/)
-
-## 💡 **Why AI? - This part is AI-free**
-
-Up until now, I had generally only used AI as a side/research tool when coding. I had played around with agents/MCPs, but I had never used an AI IDE. And I was fascinated by the idea, but I was also scared.
-
-I downloaded TRAE to play around with it, when a client contacted me to see if I could develop a small Windows app for them. I saw this as the perfect opportunity to test TRAE's power. I also wanted to try Electron out, so the timing was great.
-
-Moreover, I know companies look for people who can write code, but can also use AI and leverage its power to write better code in less time.
-
-The client shared with me an Excel file which they had been using for shifts, but they had to copy/paste stuff constantly, formulas were breaking, etc.
+So I set the rules: **I'm the one steering**. I analysed the spreadsheet, defined the problem and planned the features. The agent typed; I reviewed every change, tested everything and sent it back when it wasn't right.
 
 <img
   width="917"
   height="490"
-  alt="image"
+  alt="The client's Excel shift spreadsheet"
   src="https://github.com/user-attachments/assets/a642b370-c9d6-4cb2-88ef-d7e30a0ad5d0"
 />
 
-I analysed the Excel file and wrote a list of base features:
+The base feature list I wrote from the Excel file:
 
 - Managing employees
 - Managing shifts
-- Dashboard with summary of everything
+- Dashboard with a summary of everything
 - Settings
 
 <img
   width="2613"
   height="1518"
-  alt="image"
+  alt="Diagram of Horari's screens and data flow"
   src="https://github.com/user-attachments/assets/09015f0f-af8d-419b-8574-5c2c811c2696"
 />
 
-So I started writing prompts and building the app. I couldn't honestly believe the speed at which this thing was technically building itself. I was orchestrating it and guiding it, but it was doing most of the work.
+## What came out of it
 
-It's scary, yes. But it's also amazing I was doing things that would normally take me hours in a few seconds. And yes there were moments when the AI would hit a wall or get into an infinite problem unable to sort a problem out, but the number of times that happened is anecdotal.
+- **Visual scheduler**: drag-and-drop weekly shifts.
+- **Employee management**: staff database with colour-coding.
+- **Print-ready exports**: PDF and PNG schedules (with the "Blue Line" shift view).
+- **Smart shift handling**: night shifts that cross days, plus overlap validation.
+- **Local data**: offline-first storage with SQLite.
+- **Auto-updates**: via GitHub Releases.
 
-There were a lot of times where I actually wanted to be the one writing the code, instead of AI. At the end of th4e day, I became a programmer because I love it. But I think that's the great thing about this: you can use AI for the repetitive tasks, the things we don't like doing, we need to automate, etc. And then use our time to work on the parts we love.
+**Stack**: [Electron](https://www.electronjs.org/) (v39), [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), [SQLite](https://www.sqlite.org/) (`better-sqlite3`), `html2canvas` + `jspdf` for exports, [Lucide React](https://lucide.dev/) icons and [Electron Vite](https://electron-vite.org/).
 
-I'm really excited to see what can I build next.
+The experiment results: **90 prompts, an MVP in 3 days**. Honestly, I couldn't believe the speed. There were moments when the agent hit a wall or went round in circles, and that's exactly when I had to step in and sort it out.
+
+## What I learned
+
+It's fast. Scary fast. But it's only as good as the person steering it: someone has to know what to build, spot when it's wrong and decide what "done" means. More than once I actually wanted to write the code myself (I became a programmer because I love it).
+
+So that's how I use AI now: human judgement and creativity first, AI for the repetitive bits, and my time for the parts I love.
