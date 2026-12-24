@@ -1,17 +1,32 @@
 ---
 import Link from "../ui/Link.astro";
 const { t } = Astro.props;
+const isEs = Astro.url.pathname.startsWith("/es");
+const year = new Date().getFullYear();
+const legalLinks = [
+  [isEs ? "/es/privacidad/" : "/privacy/", t.footer.privacy],
+  [isEs ? "/es/aviso-legal/" : "/legal/", t.footer.legal],
+];
 ---
 
 <footer
-  class="bg-tertiary w-full flex flex-col items-center justify-center gap-2 p-10 shadow-[inset_0px_5px_6px_0px_rgba(0,_0,_0,_0.1)]"
-  py-5
+  class="bg-tertiary w-full flex flex-col items-center justify-center gap-3 px-5 pt-10 pb-24 md:pb-10 shadow-[inset_0px_5px_6px_0px_rgba(0,_0,_0,_0.1)]"
 >
   <p class="text-on-tertiary text-center">{t.footer.madeBy}</p>
-  <Link variant="simple-link" text={t.footer.backToTop} href="#top" class="self-center" />
-  <div class="flex flex-row gap-2 items-center justify-center">
-    <div class="flex flex-row border-2 border-on-tertiary p-2">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 320 160">
+  <Link variant="simple-link" text={t.footer.backToTop} href="#top" />
+  <div class="flex flex-row gap-3 items-center justify-center pt-2">
+    <a
+      href="/"
+      hreflang="en"
+      aria-current={!isEs ? "page" : undefined}
+      class:list={[
+        "inline-flex items-center gap-2 border-2 px-3 py-1.5 font-bebas text-2xl leading-none transition duration-300 motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-on-primary",
+        !isEs
+          ? "bg-on-tertiary text-tertiary border-on-tertiary"
+          : "text-on-tertiary border-on-tertiary/40 hover:border-on-primary hover:text-on-primary",
+      ]}
+    >
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="12" viewBox="0 0 320 160">
         <rect width="320" height="160" fill="#012169"></rect>
         <path d="M0 0 L320 160 M320 0 L0 160" stroke="#fff" stroke-width="32"></path>
         <path d="M0 0 L320 160 M320 0 L0 160" stroke="#C8102E" stroke-width="20"></path>
@@ -20,17 +35,39 @@ const { t } = Astro.props;
         <rect x="150" width="20" height="160" fill="#C8102E"></rect>
         <rect y="70" width="320" height="20" fill="#C8102E"></rect>
       </svg>
-
-      <Link variant="simple-link" text="EN" href="/" class="self-center" />
-    </div>
-    <div class="flex flex-row border-2 border-on-tertiary p-2">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 320 200">
+      EN
+    </a>
+    <a
+      href="/es/"
+      hreflang="es"
+      aria-current={isEs ? "page" : undefined}
+      class:list={[
+        "inline-flex items-center gap-2 border-2 px-3 py-1.5 font-bebas text-2xl leading-none transition duration-300 motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-on-primary",
+        isEs
+          ? "bg-on-tertiary text-tertiary border-on-tertiary"
+          : "text-on-tertiary border-on-tertiary/40 hover:border-on-primary hover:text-on-primary",
+      ]}
+    >
+      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 320 200">
         <rect width="320" height="200" fill="#AA151B"></rect>
         <rect y="50" width="320" height="100" fill="#F1BF00"></rect>
         <rect y="0" width="320" height="50" fill="#AA151B"></rect>
         <rect y="150" width="320" height="50" fill="#AA151B"></rect>
       </svg>
-      <Link variant="simple-link" text="ES" href="/es" class="self-center" />
-    </div>
+      ES
+    </a>
+  </div>
+  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-2 text-sm text-on-tertiary">
+    <p>© {year} Álvaro Alarcón</p>
+    {
+      legalLinks.map(([href, label]) => (
+        <a
+          href={href}
+          class="inline-block underline decoration-on-tertiary/40 underline-offset-4 transition duration-300 hover:text-on-primary hover:decoration-on-primary motion-safe:hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-on-primary"
+        >
+          {label}
+        </a>
+      ))
+    }
   </div>
 </footer>
