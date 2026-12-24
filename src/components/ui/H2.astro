@@ -1,5 +1,8 @@
 ---
-
+interface Props {
+  tone?: "default" | "tertiary";
+}
+const { tone = "default" } = Astro.props;
 ---
 
-<h2 class="font-bebas text-on-tertiary text-4xl md:text-5xl lg:text-6xl"><slot /></h2>
+<h2 class:list={["font-bebas text-4xl md:text-5xl", tone === "tertiary" ? "text-tertiary" : "text-on-tertiary"]}><slot /></h2>

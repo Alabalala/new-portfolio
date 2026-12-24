@@ -8,9 +8,9 @@ const { stats } = Astro.props;
   {
     stats.map((stat: StatsProps) => {
       return (
-        <div class="bg-on-tertiary text-tertiary px-4 py-3 shadow-(--box-shadow-tertiary) border-2 border-tertiary min-w-40">
-          <p class="text-xs uppercase tracking-[0.2em] text-secondary mb-1">{stat.label}</p>
-          <p class="font-bebas text-3xl leading-none">{stat.value}</p>
+        <div class="bg-on-tertiary text-tertiary px-4 py-3 shadow-(--box-shadow-tertiary) border-2 border-tertiary min-w-40 max-w-full transition duration-300 motion-safe:hover:-translate-y-0.5 hover:shadow-(--box-shadow-tertiary-lg)">
+          <p class="text-sm text-secondary-strong mb-1">{stat.label}</p>
+          <p class="font-bebas text-2xl md:text-3xl leading-none">{stat.value}</p>
         </div>
       );
     })
