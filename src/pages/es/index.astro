@@ -1,5 +1,6 @@
 ---
 import AboutMe from "../../components/sections/AboutMe.astro";
+import Experience from "../../components/sections/Experience.astro";
 import Contact from "../../components/sections/Contact.astro";
 import Footer from "../../components/sections/Footer.astro";
 import Intro from "../../components/sections/Intro.astro";
@@ -9,11 +10,14 @@ import Layout from "../../layouts/Layout.astro";
 import es from "../../i18n/es.ts";
 ---
 
-<Layout>
-  <Intro t={es} />
-  <AboutMe t={es} />
-  <Projects t={es} locale="es" />
-  <Blogs t={es} locale="es" />
-  <Contact t={es} />
+<Layout lang="es">
+  <main>
+    <Intro t={es} />
+    <AboutMe t={es} locale="es" />
+    <Experience t={es} />
+    <Projects t={es} locale="es" />
+    <Blogs t={es} locale="es" />
+    <Contact t={es} />
+  </main>
   <Footer t={es} />
 </Layout>

@@ -1,28 +1,83 @@
 ---
 import "../styles/global.css";
+import en from "../i18n/en";
+import es from "../i18n/es";
+import SiteNav from "../components/ui/SiteNav.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: "en" | "es";
+  image?: string;
+  alternates?: { en: string; es: string };
+  noindex?: boolean;
+}
+
+const { lang = "en", image = "/og-banner.png", noindex = false } = Astro.props;
+const meta = (lang === "es" ? es : en).meta;
+const { title = meta.title, description = meta.description } = Astro.props;
+
+const site = Astro.site ?? new URL("https://www.alvaroalarcon.com");
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, site).href;
+const ogImage = new URL(image, site).href;
+
+const isHome = pathname === "/" || pathname === "/es" || pathname === "/es/";
+const alternates = Astro.props.alternates ?? (isHome ? { en: "/", es: "/es/" } : undefined);
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Álvaro Alarcón",
+  jobTitle: "Web & App Developer",
+  url: "https://www.alvaroalarcon.com",
+  sameAs: ["https://github.com/Alabalala", "https://www.linkedin.com/in/alvaroalarconbermejo/"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Talavera de la Reina",
+    addressCountry: "ES",
+  },
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/BebasNeue-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/OpenSans-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="generator" content={Astro.generator} />
     <meta name="author" content="Álvaro Alarcón" />
-    <meta name="keywords" content="web dev, dev, react, astro" />
-    <title>Álvaro Alarcón web dev: react, astro, nextJs, tailwind, and more...!</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="en" href={new URL(alternates.en, site).href} />
+          <link rel="alternate" hreflang="es" href={new URL(alternates.es, site).href} />
+          <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, site).href} />
+        </>
+      )
+    }
 
-    <meta property="og:title" content="ALVARO ALARCON WEB DEV" />
-    <meta
-      property="og:description"
-      content="Bilingual web dev who knows react, astro, nextJs, tailwind, and more..."
-    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://alvaroalarcon.com" />
-    <meta property="og:image" content="https://alvaroalarcon.com/og-banner.png" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />}
   </head>
-  <body>
+  <body class:list={[!isHome && "max-md:pb-20"]}>
+    <SiteNav lang={lang} isHome={isHome} alternates={alternates} />
     <slot />
   </body>
 </html>
