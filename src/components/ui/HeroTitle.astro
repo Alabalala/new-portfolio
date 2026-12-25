@@ -1,5 +1,6 @@
 ---
-// Name lettering, one path per letter in reading order. Letters stroke-draw one by one, then fill (see .heroPath in global.css).
+// Name lettering, one path per letter in reading order: a pen outlines each letter and the colour follows it
+// across (see .heroPath in global.css). The last letter hands the line over to MeSVG, which draws him with it.
 const LETTERS = [
   "M7.48984 7.776H14.6418L20.1138 41.376H14.8338L13.8738 34.704V34.8H7.87384L6.91384 41.376H2.01784L7.48984 7.776ZM13.2498 30.24L10.8978 13.632H10.8018L8.49784 30.24H13.2498ZM11.5698 0H17.3298L12.1938 5.52H8.20984L11.5698 0Z",
   "M22.6755 7.776H27.9555V36.576H36.6435V41.376H22.6755V7.776Z",
@@ -25,11 +26,23 @@ const LETTERS = [
 
 <svg
   aria-hidden="true"
-  class="mt-8 md:mt-10 heroPath overflow-visible w-[280px] h-[127px] md:w-[360px] md:h-[163px] lg:w-[440px] lg:h-[200px] shrink-0"
+  class="mt-4 md:mt-10 heroPath overflow-visible w-[220px] h-[100px] md:w-[360px] md:h-[163px] lg:w-[440px] lg:h-[200px] shrink-0"
   viewBox="0 0 252 114"
   xmlns="http://www.w3.org/2000/svg"
 >
-  <g class="heroPath-letters">
-    {LETTERS.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+  <g class="heroPath-fill">
+    {LETTERS.map((d, i) => <path d={d} style={`--i:${i}`} />)}
+  </g>
+  <g class="heroPath-pen">
+    {
+      LETTERS.map((d, i) => (
+        <path
+          d={d}
+          pathLength="1"
+          style={`--i:${i}`}
+          data-ink-from={i === LETTERS.length - 1 ? "" : undefined}
+        />
+      ))
+    }
   </g>
 </svg>

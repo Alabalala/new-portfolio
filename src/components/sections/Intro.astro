@@ -11,17 +11,29 @@ const { t } = Astro.props;
 
 <section
   id="top"
-  class="w-full min-h-svh flex flex-col justify-between items-center gap-8 md:gap-10 px-5 md:px-10"
+  class="relative w-full min-h-svh flex flex-col justify-between items-center gap-4 md:gap-10 px-5 md:px-10"
 >
   <h1 class="sr-only">{t.meta.title}</h1>
   <HeroTitle />
+  <!-- The line that travels from the name to the character (drawn by MeSVG's entrance). -->
+  <svg
+    data-ink-line
+    aria-hidden="true"
+    class="absolute inset-0 size-full overflow-visible pointer-events-none"
+    fill="none"
+    stroke="#FFEA8C"
+    stroke-width="2"
+  >
+    <path pathLength="1"></path>
+  </svg>
 
   <div
-    class="flex flex-1 flex-col lg:flex-row items-center lg:items-end justify-start lg:justify-center gap-8 md:gap-10 lg:gap-20 w-full max-w-6xl"
+    class="flex flex-1 flex-col lg:flex-row items-center lg:items-end justify-start lg:justify-center gap-5 md:gap-10 lg:gap-20 w-full max-w-6xl"
   >
-  <div class="flex flex-col gap-5 w-full max-w-[680px] lg:max-w-[600px] lg:self-center">
+  <!-- relative z-1: his pets run in behind the copy -->
+  <div class="relative z-1 flex flex-col gap-3 md:gap-5 w-full max-w-[680px] lg:max-w-[560px] lg:self-center">
     <div class="hero-in" style="--d:0">
-      <p class="text-white font-bebas text-4xl md:text-5xl lg:text-6xl uppercase leading-none">
+      <p class="text-white font-bebas text-3xl md:text-5xl lg:text-6xl uppercase leading-none">
         {t.intro.title}
       </p>
       <Text>{t.intro.subtitle}</Text>
@@ -39,25 +51,26 @@ const { t } = Astro.props;
           </ul>
         ))
       }
+      <span aria-hidden="true" class="grow-[999] md:hidden"></span>
     </div>
 
-    <div class="hero-in flex flex-col gap-2" style="--d:4">
-      <Text>{t.intro.pitch}</Text>
-      <Text>{t.intro.ai}</Text>
-      <Text>{t.intro.remote}</Text>
+    <div class="hero-in flex flex-col gap-1 md:gap-2" style="--d:4">
+      <Text tight>{t.intro.pitch}</Text>
+      <Text tight>{t.intro.ai}</Text>
+      <Text tight>{t.intro.remote}</Text>
     </div>
   </div>
 
-  <div class="hero-in flex gap-4 md:gap-5 items-end max-lg:order-first" style="--d:5">
-    <MeSVG />
-    <div class="flex flex-col gap-4 md:gap-5 self-center">
-      <span aria-hidden="true" class="grow-[999] md:hidden"></span>
+  <div class="flex gap-4 md:gap-5 items-end">
+    <MeSVG entrance />
+    <!-- relative z-10: his hands, laptop and props go behind the buttons -->
+    <div class="hero-in relative z-10 flex flex-col gap-4 md:gap-5 self-center" style="--d:5">
       <p
         class="text-on-primary text-center font-bebas text-3xl md:text-4xl lg:text-6xl leading-[0.95]"
       >
         {t.intro.punchline}
       </p>
-      <div class="flex flex-col gap-4 md:gap-5" data-me-cheer>
+      <div class="flex flex-col gap-4 md:gap-5 [&_a]:whitespace-nowrap" data-me-cheer>
         <Link
           href="/cv/alvaro_alarcon_cv.pdf"
           variant="secondary"

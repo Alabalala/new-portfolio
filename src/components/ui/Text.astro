@@ -1,7 +1,7 @@
 ---
-const { black = false } = Astro.props;
+const { black = false, tight = false } = Astro.props;
 ---
 
-<p class={`text-sm leading-7 md:text-xl md:leading-9 ${black ? "text-black" : "text-white"}`}>
+<p class={`text-sm leading-7 md:text-xl md:leading-9 ${black ? "text-black" : "text-white"} ${tight ? "max-md:leading-6" : ""}`}>
   <slot />
 </p>
