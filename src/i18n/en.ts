@@ -25,6 +25,21 @@ export default {
         date: "2019 - 2020",
       },
       {
+        title: "Study abroad at Occidental College",
+        place: "Los Angeles, USA",
+        date: "2018 - 2019",
+      },
+      {
+        title: "Studies in Translation & Interpreting",
+        place: "Universidad de Salamanca",
+        date: "2014 - 2018",
+      },
+      {
+        title: "Erasmus at Bangor University",
+        place: "Bangor, United Kingdom",
+        date: "2015 - 2016",
+      },
+      {
         title: "Degree in English Studies",
         place: "Universidad de Salamanca",
         date: "2012 - 2016",
@@ -37,7 +52,7 @@ export default {
     caseStudy: "Read the case study",
     items: [
       {
-        role: "Web Developer",
+        role: "Developer",
         company: "Ulandu (web consultancy)",
         place: "Talavera de la Reina",
         date: "2026 - present",
@@ -55,6 +70,16 @@ export default {
         date: "2025 - present",
         text: "I built and run the restaurant's digital side: website, POS rollout, internal tools, a self-hosted automation hub with Telegram bots, and the marketing.",
         href: "/projects/cascoviejo-en/",
+      },
+      {
+        role: "SAP HCM Belgium Payroll Delivery Senior Associate",
+        company: "Strada",
+        date: "2025 - present",
+        bullets: [
+          "Write VBA scripts for Excel and SAP that automate payroll work, build new Excel tools and fix old ones nobody remembers how they work.",
+          "Test new implementations before they go live, checking that reports and programmes work as expected.",
+          "Run payroll for Belgium in SAP HCM, where accuracy, deadlines and sensitive data are part of every day.",
+        ],
       },
       {
         role: "Freelance Web & App Developer",
