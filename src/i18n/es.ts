@@ -25,6 +25,21 @@ export default {
         date: "2019 - 2020",
       },
       {
+        title: "Estancia en el extranjero en Occidental College",
+        place: "Los Ángeles, EE. UU.",
+        date: "2018 - 2019",
+      },
+      {
+        title: "Estudios de Traducción e Interpretación",
+        place: "Universidad de Salamanca",
+        date: "2014 - 2018",
+      },
+      {
+        title: "Erasmus en Bangor University",
+        place: "Bangor, Reino Unido",
+        date: "2015 - 2016",
+      },
+      {
         title: "Grado en Estudios Ingleses",
         place: "Universidad de Salamanca",
         date: "2012 - 2016",
@@ -37,7 +52,7 @@ export default {
     caseStudy: "Ver el caso de estudio",
     items: [
       {
-        role: "Desarrollador web",
+        role: "Desarrollador",
         company: "Ulandu (consultoría web)",
         place: "Talavera de la Reina",
         date: "2026 - actualidad",
@@ -55,6 +70,16 @@ export default {
         date: "2025 - actualidad",
         text: "Construyo y llevo toda la parte digital del restaurante: la web, la implantación del TPV, herramientas internas, un hub de automatización propio con bots de Telegram y el marketing.",
         href: "/es/projects/cascoviejo-es/",
+      },
+      {
+        role: "SAP HCM Belgium Payroll Delivery Senior Associate",
+        company: "Strada",
+        date: "2025 - actualidad",
+        bullets: [
+          "Escribo scripts en VBA para Excel y SAP que automatizan el trabajo de nóminas, creo herramientas nuevas en Excel y arreglo las antiguas que ya nadie recuerda cómo funcionan.",
+          "Pruebo las nuevas implementaciones antes de que salgan a producción y compruebo que informes y programas funcionan como deben.",
+          "Gestiono nóminas de Bélgica en SAP HCM, donde la precisión, los plazos y los datos sensibles son el día a día.",
+        ],
       },
       {
         role: "Desarrollador web y de aplicaciones freelance",
