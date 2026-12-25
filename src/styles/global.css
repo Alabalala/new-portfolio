@@ -44,22 +44,29 @@ body {
 }
 }
 
-/* Name lettering: each letter strokes in (staggered by --i), fills with a tiny pop. */
-.heroPath-letters path {
+/* Name lettering: the pen outlines each letter (staggered by --i), the colour wipes in behind it. */
+.heroPath-fill path {
+  fill: #FFEA8C;
+}
+.heroPath-pen path {
+  fill: none;
   stroke: #FFEA8C;
   stroke-width: 1;
-  fill: #FFEA8C;
-  transform-box: fill-box;
-  transform-origin: center;
+  stroke-linejoin: round;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .heroPath-letters path {
-    fill: transparent;
-    stroke-dasharray: 1;
+  .heroPath-pen path {
+    stroke-dasharray: 1 2;
     stroke-dashoffset: 1;
-    animation:
-      draw 0.6s ease-out calc(var(--i) * 45ms) forwards,
-      fillPop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms + 0.55s) forwards;
+    animation: draw 0.85s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--i) * 32ms) forwards;
+  }
+  .heroPath-fill path {
+    animation: fillWipe 0.5s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--i) * 32ms + 0.6s) both;
+  }
+
+  /* Hero character stays hidden until the entrance script takes over. */
+  .me-svg[data-me-entrance]:not([data-me-ready]) [data-me-el="nudge"] {
+    opacity: 0;
   }
 
   /* Hero content rises in once the name has mostly drawn; --d is the stagger step. */
@@ -91,18 +98,12 @@ body {
     stroke-dashoffset: 0;
   }
 }
-
-@keyframes fillPop {
-  0% {
-    fill: transparent;
-    transform: scale(1);
+@keyframes fillWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  50% {
-    transform: scale(1.08);
-  }
-  100% {
-    fill: #FFEA8C;
-    transform: scale(1);
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -130,25 +131,6 @@ body {
     font-display: swap;
   }
 
-  input,
-  textarea {
-    font-family: "Open Sans", "Open Sans Fallback", sans-serif;
-        
-  }
-
-  input:focus-visible, textarea:focus-visible {
-    outline: 3px solid var(--color-tertiary);
-    outline-offset: 2px;
-  }
-
-  .input-error {
-    box-shadow: var(--box-shadow-error);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :root {
-      scroll-behavior: auto;
-    }
   /* System fonts resized to the web fonts' metrics, so the swap does not shift the hero (CLS). */
   @font-face {
     font-family: "Bebas Neue Fallback";
@@ -168,6 +150,25 @@ body {
     line-gap-override: 0%;
   }
 
+  input,
+  textarea {
+    font-family: "Open Sans", "Open Sans Fallback", sans-serif;
+        
+  }
+
+  input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--color-tertiary);
+    outline-offset: 2px;
+  }
+
+  .input-error {
+    box-shadow: var(--box-shadow-error);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
 
     .animate-float,
     .animate-pulse {
