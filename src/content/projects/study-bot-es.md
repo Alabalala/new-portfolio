@@ -11,4 +11,4 @@ Mi compañero de estudio en Telegram, escrito en Python.
 
 Gestiona una cola de tarjetas con repetición espaciada, me hace preguntas, me manda datos curiosos generados con IA y recordatorios, y controla las fechas de entrega y mi ritmo para saber si voy bien.
 
-Solo entran los usuarios autorizados: es una herramienta para mí, no un producto.
+Lo hice solo para mí, así que es privado y solo responde a las cuentas que yo autorizo.
