@@ -4,15 +4,13 @@
   scroll-behavior: smooth;
 }
 
-/* keep anchored sections clear of the fixed top nav (desktop) */
-@media (min-width: 48rem) {
-  main > [id] {
-    scroll-margin-top: 4.5rem;
-  }
+/* keep anchored sections clear of the fixed top nav */
+main > [id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body { 
-    font-family: "Open sans", sans-serif;
+    font-family: "Open Sans", "Open Sans Fallback", sans-serif;
     background-color:#567C71;
     overflow-x: clip;
 }
@@ -26,7 +24,7 @@ body {
     --color-tertiary: #3D405B;
     --color-on-tertiary: #F8F4EC;
     --color-error: #EF4444;
-    --font-bebas: "Bebas Neue", sans-serif;
+    --font-bebas: "Bebas Neue", "Bebas Neue Fallback", sans-serif;
 
     --box-shadow-primary: 4px 4px 0px var(--color-primary);
     --box-shadow-secondary: 4px 4px 0px var(--color-secondary);
@@ -46,22 +44,29 @@ body {
 }
 }
 
-/* Name lettering: each letter strokes in (staggered by --i), fills with a tiny pop. */
-.heroPath-letters path {
+/* Name lettering: the pen outlines each letter (staggered by --i), the colour wipes in behind it. */
+.heroPath-fill path {
+  fill: #FFEA8C;
+}
+.heroPath-pen path {
+  fill: none;
   stroke: #FFEA8C;
   stroke-width: 1;
-  fill: #FFEA8C;
-  transform-box: fill-box;
-  transform-origin: center;
+  stroke-linejoin: round;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .heroPath-letters path {
-    fill: transparent;
-    stroke-dasharray: 1;
+  .heroPath-pen path {
+    stroke-dasharray: 1 2;
     stroke-dashoffset: 1;
-    animation:
-      draw 0.6s ease-out calc(var(--i) * 45ms) forwards,
-      fillPop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms + 0.55s) forwards;
+    animation: draw 0.85s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--i) * 32ms) forwards;
+  }
+  .heroPath-fill path {
+    animation: fillWipe 0.5s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--i) * 32ms + 0.6s) both;
+  }
+
+  /* Hero character stays hidden until the entrance script takes over. */
+  .me-svg[data-me-entrance]:not([data-me-ready]) [data-me-el="nudge"] {
+    opacity: 0;
   }
 
   /* Hero content rises in once the name has mostly drawn; --d is the stagger step. */
@@ -70,23 +75,35 @@ body {
   }
 }
 
+/* Hero badge glimmer: a soft diagonal light sweep, added by the Intro script one badge at a time. */
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  animation: shine 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes shine {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
 @keyframes draw {
   to {
     stroke-dashoffset: 0;
   }
 }
-
-@keyframes fillPop {
-  0% {
-    fill: transparent;
-    transform: scale(1);
+@keyframes fillWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
-  50% {
-    transform: scale(1.08);
-  }
-  100% {
-    fill: #FFEA8C;
-    transform: scale(1);
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -114,9 +131,28 @@ body {
     font-display: swap;
   }
 
+  /* System fonts resized to the web fonts' metrics, so the swap does not shift the hero (CLS). */
+  @font-face {
+    font-family: "Bebas Neue Fallback";
+    src: local("Arial"), local("Roboto");
+    size-adjust: 57.94%;
+    ascent-override: 155.33%;
+    descent-override: 51.78%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Open Sans Fallback";
+    src: local("Arial"), local("Roboto");
+    size-adjust: 104.19%;
+    ascent-override: 102.59%;
+    descent-override: 28.12%;
+    line-gap-override: 0%;
+  }
+
   input,
   textarea {
-    font-family: "Open Sans", sans-serif;
+    font-family: "Open Sans", "Open Sans Fallback", sans-serif;
         
   }
 
