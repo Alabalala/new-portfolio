@@ -4,11 +4,9 @@
   scroll-behavior: smooth;
 }
 
-/* keep anchored sections clear of the fixed top nav (desktop) */
-@media (min-width: 48rem) {
-  main > [id] {
-    scroll-margin-top: 4.5rem;
-  }
+/* keep anchored sections clear of the fixed top nav */
+main > [id] {
+  scroll-margin-top: 4.5rem;
 }
 
 body { 

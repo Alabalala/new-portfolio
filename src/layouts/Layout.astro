@@ -76,7 +76,7 @@ const personJsonLd = {
     <meta name="twitter:image" content={ogImage} />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />}
   </head>
-  <body class:list={[!isHome && "max-md:pb-20"]}>
+  <body>
     <SiteNav lang={lang} isHome={isHome} alternates={alternates} />
     <slot />
   </body>
