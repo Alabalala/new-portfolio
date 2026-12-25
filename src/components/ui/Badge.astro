@@ -1,23 +1,28 @@
 ---
 import type { SimpleIcon } from "simple-icons";
+import { BADGE_ICONS } from "../../constants/badgeIcons";
 
 interface Props {
   text: string;
   style?: string;
-  size?: "sm" | "md";
+  size?: "xs" | "sm" | "md";
   icon?: SimpleIcon;
 }
-const { text, style, size = "md", icon } = Astro.props;
-const sizeClass =
-  size === "sm" ? "px-2.5 text-sm md:text-base" : "px-3 md:py-1 md:px-4 text-base md:text-lg lg:text-xl";
+const { text, style, size = "md" } = Astro.props;
+const icon = Astro.props.icon ?? BADGE_ICONS[text];
+const sizeClass = {
+  xs: "px-1.5 text-[11px] md:px-2.5 md:text-base",
+  sm: "px-2.5 text-sm md:text-base",
+  md: "px-3 md:py-1 md:px-4 text-base md:text-lg lg:text-xl",
+}[size];
 ---
 
 <div
-  class={`bg-tertiary rounded-4xl text-center py-0.5 border ${sizeClass} ${style ?? ""} ${icon ? "flex items-center gap-1" : ""} cursor-default select-none transition-transform duration-200 motion-safe:hover:scale-105 active:rotate-9`}
+  class={`bg-tertiary rounded-4xl text-center py-0.5 border ${sizeClass} ${style ?? ""} ${icon ? "flex items-center gap-1 md:gap-1.5" : ""} cursor-default select-none transition-transform duration-200 motion-safe:hover:scale-105 active:rotate-9`}
 >
   {
     icon && (
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="size-3 fill-white shrink-0">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class={`${size === "md" ? "size-3.5 md:size-4" : size === "xs" ? "size-2.5 md:size-3" : "size-3"} fill-white shrink-0`}>
         <path d={icon.path} />
       </svg>
     )
