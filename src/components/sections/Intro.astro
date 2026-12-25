@@ -27,7 +27,7 @@ const { t } = Astro.props;
       <Text>{t.intro.subtitle}</Text>
     </div>
 
-    <div class="hero-in flex flex-wrap gap-1.5 md:flex-col md:gap-4" style="--d:1">
+    <div class="hero-in flex flex-wrap gap-1.5 md:flex-col md:gap-4" style="--d:1" data-shine>
       {
         INTRO_SKILL_GROUPS.map((group) => (
           <ul class="contents md:flex md:gap-1.5 md:flex-wrap">
@@ -71,3 +71,26 @@ const { t } = Astro.props;
   </div>
   </div>
 </section>
+
+<script>
+  // Every few seconds one random badge catches the light, like an enamel pin. Hero on screen only.
+  const box = document.querySelector<HTMLElement>("[data-shine]");
+  if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pills = [...box.querySelectorAll<HTMLElement>("li > div")];
+    let onScreen = true;
+    new IntersectionObserver(([e]) => (onScreen = e.isIntersecting)).observe(box);
+    let last = -1;
+    const tick = () => {
+      if (onScreen && !document.hidden) {
+        let i = Math.floor(Math.random() * pills.length);
+        if (i === last) i = (i + 1) % pills.length;
+        last = i;
+        const el = pills[i];
+        el.classList.add("shine");
+        el.addEventListener("animationend", () => el.classList.remove("shine"), { once: true });
+      }
+      setTimeout(tick, 4000 + Math.random() * 4000);
+    };
+    setTimeout(tick, 4000);
+  }
+</script>
