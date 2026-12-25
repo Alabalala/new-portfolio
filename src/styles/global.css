@@ -10,7 +10,7 @@ main > [id] {
 }
 
 body { 
-    font-family: "Open sans", sans-serif;
+    font-family: "Open Sans", "Open Sans Fallback", sans-serif;
     background-color:#567C71;
     overflow-x: clip;
 }
@@ -24,7 +24,7 @@ body {
     --color-tertiary: #3D405B;
     --color-on-tertiary: #F8F4EC;
     --color-error: #EF4444;
-    --font-bebas: "Bebas Neue", sans-serif;
+    --font-bebas: "Bebas Neue", "Bebas Neue Fallback", sans-serif;
 
     --box-shadow-primary: 4px 4px 0px var(--color-primary);
     --box-shadow-secondary: 4px 4px 0px var(--color-secondary);
@@ -114,7 +114,7 @@ body {
 
   input,
   textarea {
-    font-family: "Open Sans", sans-serif;
+    font-family: "Open Sans", "Open Sans Fallback", sans-serif;
         
   }
 
@@ -131,6 +131,25 @@ body {
     :root {
       scroll-behavior: auto;
     }
+  /* System fonts resized to the web fonts' metrics, so the swap does not shift the hero (CLS). */
+  @font-face {
+    font-family: "Bebas Neue Fallback";
+    src: local("Arial"), local("Roboto");
+    size-adjust: 57.94%;
+    ascent-override: 155.33%;
+    descent-override: 51.78%;
+    line-gap-override: 0%;
+  }
+
+  @font-face {
+    font-family: "Open Sans Fallback";
+    src: local("Arial"), local("Roboto");
+    size-adjust: 104.19%;
+    ascent-override: 102.59%;
+    descent-override: 28.12%;
+    line-gap-override: 0%;
+  }
+
 
     .animate-float,
     .animate-pulse {
