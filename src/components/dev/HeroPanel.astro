@@ -1,0 +1,95 @@
+---
+// Dev server only (see Intro.astro): plays any of the hero character's animations on demand.
+import { PRIDE, SPELLS } from "../ui/meActs";
+
+const PLAYS = {
+  redraw: "Drawn, then the fairy",
+  wake: "Just the fairy",
+  code: "Coding",
+  pets: "The pets",
+  read: "Reading",
+  idle: "Standing about",
+  point: "Pointing",
+  whistle: "Whistling",
+  angry: "Poked too much",
+  sleepy: "Dozing off",
+};
+const button = "cursor-pointer rounded bg-white/10 px-2 py-1 text-left hover:bg-white/25";
+---
+
+<details
+  open
+  data-hero-panel
+  class="fixed bottom-3 left-3 z-[999] w-64 rounded-lg bg-[#2b2b40] p-3 font-sans text-sm text-[#fffdf0] shadow-lg"
+>
+  <summary class="cursor-pointer font-bold">Animations (local only)</summary>
+  <div class="mt-2 grid grid-cols-2 gap-1.5">
+    {
+      Object.entries(PLAYS).map(([play, label]) => (
+        <button type="button" data-play={play} class={button}>
+          {label}
+        </button>
+      ))
+    }
+  </div>
+  <p class="mt-3 mb-1.5 font-bold">The spell</p>
+  <div class="grid grid-cols-3 gap-1.5">
+    {
+      Object.entries(SPELLS).map(([name, colour]) => (
+        <button
+          type="button"
+          data-play="wand"
+          data-spell={colour}
+          class="cursor-pointer rounded px-1 py-1.5 text-xs text-[#2b2b40] hover:opacity-80"
+          style={`background:${colour}`}
+        >
+          {name}
+        </button>
+      ))
+    }
+    <button
+      type="button"
+      data-play="wand"
+      data-spell={PRIDE.join()}
+      class="cursor-pointer rounded px-1 py-1.5 text-xs text-[#2b2b40] hover:opacity-80"
+      style={`background:linear-gradient(90deg,${PRIDE.join()})`}
+    >
+      Pride
+    </button>
+  </div>
+</details>
+
+<script>
+  import { rigged } from "../ui/meActs";
+
+  const panel = document.querySelector<HTMLElement>("[data-hero-panel]")!;
+  // the mouse in here does not wake him up, so he can be watched dozing off
+  for (const type of ["pointermove", "pointerdown", "keydown", "touchstart"])
+    panel.addEventListener(type, (e) => e.stopPropagation());
+
+  let turn = 0;
+  panel.addEventListener("click", async (e) => {
+    const { play, spell } = (e.target as HTMLElement).closest("button")?.dataset ?? {};
+    if (!play) return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (play === "redraw") return location.reload();
+    // his methods are private and this is a debug panel, hence the any
+    const me = (document.querySelector("svg[data-me]") as any).meCharacter;
+    if (!me) return console.warn("Reduced motion is on, so the character does not move");
+
+    // back to the thumbs-up first, whatever he is up to; the last click wins
+    const mine = ++turn;
+    me.encore = false;
+    me.cancel("spell", "cool", "pointRelease");
+    while (me.transitioning || me.mood !== "ok") {
+      if (!me.transitioning) me.goTo("ok");
+      await new Promise((r) => setTimeout(r, 50));
+      if (mine !== turn) return;
+    }
+    rigged.spell = spell?.split(",");
+    if (play === "angry") me.provoke();
+    else if (play === "sleepy") me.request("sleepy");
+    else if (play === "point" || play === "whistle") me.request(play, 5);
+    else me.perform(play);
+  });
+</script>
