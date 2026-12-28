@@ -35,6 +35,7 @@ type Layers = Record<"worldBack" | "film" | "world", SVGGraphicsElement>;
  * `h`: head pose per frame [frame, x, y, scale, angle, sideways turn].
  * `s`: strokes [first frame, frame it ends at (-1 = never), knots that are corners, key frames, knots per key].
  * `o`: a hand in front of the head: line, silhouette, [frame, x, y].
+ * `tip`: [frame, x, y] of the end of his wand.
  * `f`: [frame, outline] of his body, page-coloured: hides whatever is behind him.
  */
 type Stroke = [from: number, end: number, corners: number[], keys: number[], knots: number[][]];
@@ -43,6 +44,7 @@ export type Clip = Strokes & {
   h: number[][];
   o?: { d: string; f: string; at: number[][] };
   f?: [frame: number, d: string][];
+  tip?: number[][];
 };
 /** The files hold differences: from knot to knot in the first key, from key to key after that. */
 export function readClip<T extends Strokes>(clip: T): T {
@@ -100,6 +102,24 @@ export function linesAt(clip: Strokes, frame: number) {
 /** Video pixels -> drawing units: scale and offset that lay his first head exactly over the portrait's. */
 function camera({ h: [[, x, y, s]] }: Clip): Mat {
   return [1 / s, 0, 0, 1 / s, 50 - x / s, 30 - y / s];
+}
+
+/** The end of his wand, in drawing units. */
+export function tipAt(clip: Clip, frame: number): Pt {
+  const [k, , , , dx, dy] = camera(clip);
+  const [, x, y] = rowAt(clip.tip!, frame);
+  return [x * k + dx, y * k + dy];
+}
+/** The lines of his first drawing one by one, for the pen that draws him on arrival. */
+export function firstLines(clip: Clip) {
+  const half = mul(camera(clip), [0.5, 0, 0, 0.5, 0, 0]);
+  return {
+    lines: linesAt(clip, clip.h[0][0]).match(/M[^M]*/g)!,
+    transform: css(half),
+    /** Video units per drawing unit. */
+    unit: 1 / half[0],
+    toArt: (q: DOMPoint): Pt => [q.x * half[0] + half[4], q.y * half[0] + half[5]],
+  };
 }
 
 export class Puppet {

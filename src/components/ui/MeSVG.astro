@@ -2,8 +2,8 @@
 // Hero self-portrait as a little living character, animated with GSAP below.
 // Moods: OK (thumbs-up, default), POINT (at the [data-me-cheer] links), ANGRY (when poked
 // too much), WHISTLE (idle spell). Every mood change snaps through a relaxed NEUTRAL pose.
-// ACT is the odd one out: a clip traced from video (mePuppet.ts) takes the stage: coding, his pets
-// or just idling (meActs.ts). He does one now and then, or when clicked.
+// ACT is the odd one out: a clip traced from video (mePuppet.ts) takes the stage: a spell, coding, his
+// pets, a book or just idling (meActs.ts). He does one now and then, or when clicked.
 import {
   COLLAR,
   CROSSED_DX,
@@ -132,9 +132,9 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
 <script>
   import { gsap } from "gsap";
   import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
-  import { ACTS, CLIPS, loadClip, type ActName, type Mouth } from "./meActs";
+  import { ACTS, CLIPS, loadClip, nameInView, type ActName, type Mouth } from "./meActs";
   import { POINT_DX } from "./meArt";
-  import { Puppet } from "./mePuppet";
+  import { firstLines, Puppet } from "./mePuppet";
 
   gsap.registerPlugin(MorphSVGPlugin);
 
@@ -153,7 +153,7 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
   const WHISTLE_SPELL_MIN_S = 4;
   const WHISTLE_SPELL_MAX_S = 6;
   const POINT_SPELL_S = 2;
-  /** Quiet spells between two acts, and the share of them he just stands about (pockets, scratch, shrug). */
+  /** Quiet spells between two acts, and the share of them he reads or just stands about. */
   const QUIET_SPELLS = 1;
   const IDLE_CHANCE = 0.75;
   /** Of the other quiet ones, the share that are a point (or else a whistle). */
@@ -183,6 +183,10 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
   const SLEEPY_INPUT_THROTTLE_MS = 500;
   /** First pointer entry on him per page view: "oh!" beat; again only after this gap. */
   const SURPRISE_COOLDOWN_MS = 60000;
+
+  /** The big acts, in turns. The quiet ones fill the time between them. */
+  const BIG: ActName[] = ["wand", "code", "pets"];
+  const CALM: ActName[] = ["read", "idle"];
 
   // ---------------- geometry (shared coordinate space, see meArt.ts) ----------------
   const FEET = "56 172";
@@ -446,7 +450,10 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     private puppet: Puppet;
     private ticks: (() => void)[] = [];
     private headProps: SVGElement[] = [];
+    private endings: (() => void)[] = [];
+    private pen: Pt = [90, 170];
     private lastAct: ActName | null = null;
+    private lastCalm: ActName = "idle";
     private nextAct: ActName | null = null;
     /** Quiet spells since the last act. */
     private quiet = 0;
@@ -473,6 +480,8 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     private lastSurprise = -Infinity;
     private lastInputReset = -Infinity;
     private wokeUp = false;
+    /** The fairy has just finished with him. */
+    private born = false;
     /** Seconds without input before dozing off (instance copy so automation can shorten it). */
     sleepyAfterS = SLEEPY_AFTER_S;
     private cleanups: (() => void)[] = [];
@@ -622,9 +631,11 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     /**
      * Hero entrance. One line draws the whole hero: it finishes the name (CSS, see HeroTitle),
      * leaves the last letter, sweeps over to him and draws him stroke by stroke. Temporary ink
-     * strokes stand in for the real art, which takes over once complete, and he comes alive.
+     * strokes stand in for the real art, which takes over once complete, and he comes alive: a fairy
+     * wakes him up (the `wake` act), or if that clip is not here in time he is drawn with his thumb up.
      */
     private entrance() {
+      loadClip("wake").catch(() => {});
       const art: Record<string, SVGElement> = {};
       this.svg.querySelectorAll<SVGPathElement>("[data-me-ink]").forEach((p) => {
         art[p.dataset.meInk!] = p;
@@ -664,44 +675,93 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         touch = start + travel - 0.02;
       }
 
+      tl.call(() => this.ink(art), [], touch);
+      this.run(tl);
+    }
+    /** The pen has reached him. */
+    private ink(art: Record<string, SVGElement>) {
+      const asleep = CLIPS.wake;
+      const tl = gsap.timeline();
       const ink: SVGPathElement[] = [];
-      for (const [name, sub, at0, duration0, reversed] of INK) {
-        const at = at0 / INK_SPEED;
-        const duration = duration0 / INK_SPEED;
-        const src = art[name];
+      const stroke = (d: string, place: (p: SVGPathElement) => void) => {
         const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        p.setAttribute("d", src.getAttribute("d")!.match(/M[^M]*/g)![sub]);
+        p.setAttribute("d", d);
         p.setAttribute("pathLength", "1");
         p.style.strokeDasharray = "1 2"; // long gap: no speck at the far end from rounding
         p.style.opacity = "0"; // round caps would show a dot before the stroke starts
-        src.before(p);
+        place(p);
         ink.push(p);
-        tl.set(p, { opacity: 1 }, touch + at).fromTo(
-          p,
-          { strokeDashoffset: reversed ? -1 : 1 },
-          // the first strokes carry on at the speed the line arrives with
-          { strokeDashoffset: 0, duration, ease: at0 < 0.1 ? "sine.out" : "sine.inOut" },
-          touch + at,
-        );
+        return p;
+      };
+      const trace = (p: SVGPathElement, at: number, duration: number, ease: string, from = 1) =>
+        tl
+          .set(p, { opacity: 1 }, at)
+          .fromTo(p, { strokeDashoffset: from }, { strokeDashoffset: 0, duration, ease }, at);
+
+      if (asleep) {
+        const [grin, tongue, lip] = this.mouthShapes("sleepy");
+        art.grin.setAttribute("d", grin);
+        art.tongue.setAttribute("d", tongue);
+        art.lip.setAttribute("d", lip);
+        this.el.tongue.style.opacity = "0";
+      }
+      let done = 0;
+      for (const [name, sub, at0, duration0, reversed] of INK) {
+        if (asleep && (name === "body" || name === "tongue" || name.startsWith("thumb"))) continue;
+        const src = art[name];
+        const p = stroke(src.getAttribute("d")!.match(/M[^M]*/g)![sub], (p) => src.before(p));
+        // the first strokes carry on at the speed the line arrives with
+        const ease = at0 < 0.1 ? "sine.out" : "sine.inOut";
+        trace(p, at0 / INK_SPEED, duration0 / INK_SPEED, ease, reversed ? -1 : 1);
+        done = Math.max(done, (at0 + duration0) / INK_SPEED);
+      }
+      if (asleep) {
+        // his body as the clip has it, from the shoulders down
+        const { lines, transform, unit, toArt } = firstLines(asleep);
+        const body = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        body.setAttribute("clip-path", `url(#${this.groundClip})`);
+        body.setAttribute("data-me-sketch", "");
+        this.el.actUnder.before(body);
+        for (const d of lines) {
+          const p = stroke(d, (p) => body.append(p));
+          p.setAttribute("transform", transform);
+          p.setAttribute("stroke-width", f3(unit).toString());
+          const length = p.getTotalLength();
+          const [, y] = toArt(p.getPointAtLength(0));
+          const at = 0.45 + Math.max(0, y - 45) * 0.007;
+          const duration = 0.1 + (length / unit) * 0.004;
+          trace(p, at, duration, "sine.inOut");
+          if (at + duration > done) {
+            done = at + duration;
+            const [x, end] = toArt(p.getPointAtLength(length));
+            this.pen = [x, Math.min(end, 172)];
+          }
+        }
       }
 
-      const done = touch + Math.max(...INK.map(([, , at, d]) => at + d)) / INK_SPEED;
       tl.call(
         () => {
           Object.values(art).forEach((el) => (el.style.visibility = ""));
           ink.forEach((p) => p.remove());
+          this.svg.querySelector("[data-me-sketch]")?.remove();
+          if (!asleep) return;
+          this.mood = "act";
+          this.nextAct = "wake";
+          for (const [name, g] of this.poses)
+            g.setAttribute("visibility", name === "act" ? "visible" : "hidden");
+          this.firstDrawing();
         },
         [],
         done,
       );
       // alive: light runs over the glasses, brows up, thumb out
-      this.thumbPush(tl, done + 0.12);
+      if (!asleep) this.thumbPush(tl, done + 0.12);
       tl.eventCallback("onComplete", () => {
         this.transitioning = false;
         this.breathing();
         const next = this.queued;
         this.queued = null;
-        if (next && next !== "ok") this.goTo(next);
+        if (next && next !== this.mood && !(asleep && next === "ok")) this.goTo(next);
         else this.startHold();
       });
       this.run(tl);
@@ -835,7 +895,9 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         t,
       );
       const t1 = t + SNAP.antic;
-      const viaNeutral = a.pose !== "neutral" && b.pose !== "neutral";
+      // fresh from the fairy: the thumb comes straight up
+      const awake = from === "act" && to === "ok" && this.born;
+      const viaNeutral = a.pose !== "neutral" && b.pose !== "neutral" && !awake;
       if (viaNeutral) this.snap(tl, t1, "neutral", false);
       const arrive = this.snap(
         tl,
@@ -843,7 +905,11 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         b.pose,
         true,
       );
-      this.brows(tl, t1 + 0.03, a, b, from === "sleepy");
+      if (awake) {
+        this.born = false;
+        this.thumbPush(tl, arrive + 0.02);
+      }
+      this.brows(tl, t1 + 0.03, a, b, from === "sleepy" || awake);
       this.mouth(tl, t1 + 0.03, a.mouth, b.mouth);
       if (from === "sleepy") this.wakeJolt(tl, t);
       tl.to(
@@ -933,7 +999,7 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         this.scheduleIdleBeat();
         const first = !this.lastAct;
         // in time for the opening act and what follows
-        const soon = first ? "code" : this.quiet < QUIET_SPELLS ? "idle" : this.upNext();
+        const soon = !first && this.quiet < QUIET_SPELLS ? this.calmNext() : this.upNext();
         loadClip(soon).catch(() => {});
         this.after(
           "idleSpell",
@@ -977,7 +1043,7 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     private idleSpell() {
       if (!this.lastAct || this.quiet >= QUIET_SPELLS) return this.perform();
       this.quiet++;
-      if (Math.random() < IDLE_CHANCE) this.perform("idle");
+      if (Math.random() < IDLE_CHANCE) this.perform(this.calmNext());
       else if (Math.random() < IDLE_POINT_CHANCE) this.request("point", POINT_SPELL_S);
       else this.whistleSpell();
     }
@@ -997,18 +1063,25 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         },
         // offline: he whistles instead, and the other act gets its turn next
         () => {
-          if (act !== "idle") this.played(act);
+          this.played(act);
           if (this.mood === asked) this.whistleSpell();
         },
       );
     }
-    /** Coding opens the show, then the two big ones take turns. */
+    /** A spell opens the show, then the big ones take turns. */
     private upNext(): ActName {
-      return this.lastAct === "code" ? "pets" : "code";
+      const next = BIG[(this.lastAct ? BIG.indexOf(this.lastAct) + 1 : 0) % BIG.length];
+      return next === "wand" && !nameInView() ? "code" : next;
+    }
+    private calmNext(): ActName {
+      return CALM[(CALM.indexOf(this.lastCalm) + 1) % CALM.length];
     }
     private played(act: ActName) {
-      this.lastAct = act;
-      this.quiet = 0;
+      if (CALM.includes(act)) this.lastCalm = act;
+      else if (BIG.includes(act)) {
+        this.lastAct = act;
+        this.quiet = 0;
+      }
     }
     /** An act is on its first drawing from the moment he snaps into it. */
     private firstDrawing() {
@@ -1017,7 +1090,7 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     }
     private act(tl: Timeline) {
       const name = this.nextAct ?? "code";
-      if (name !== "idle") this.played(name);
+      this.played(name);
       ACTS[name]({
         tl,
         puppet: this.puppet,
@@ -1028,8 +1101,13 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
         tick: (fn) => this.ticks.push(fn),
         onHead: (el) => (this.headProps.push(el), el),
         groundClip: this.groundClip,
+        onEnd: (fn) => this.endings.push(fn),
+        pen: this.pen,
       });
-      tl.eventCallback("onComplete", () => this.request("ok"));
+      tl.eventCallback("onComplete", () => {
+        this.born = name === "wake";
+        this.request("ok");
+      });
     }
     private actMouth(tl: Timeline, t: number, kind: Mouth) {
       const { grin, tongue, lip } = this.el;
@@ -1048,6 +1126,8 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
     /** Clear the stage: props, per-frame callbacks and anything worn on the head. */
     private strike() {
       this.ticks = [];
+      this.endings.forEach((fn) => fn());
+      this.endings = [];
       this.headProps.forEach((el) => el.remove());
       this.headProps = [];
       this.puppet.clear();
@@ -1464,7 +1544,11 @@ const clipId = `me-nohead-${Math.random().toString(36).slice(2, 8)}`;
           this.provoke();
         } else if (this.clicks.length === 1 && (this.mood === "ok" || this.mood === "whistle")) {
           this.perform();
-        } else if (this.clicks.length === 1 && this.mood === "act" && this.nextAct === "idle") {
+        } else if (
+          this.clicks.length === 1 &&
+          this.mood === "act" &&
+          CALM.includes(this.nextAct!)
+        ) {
           this.encore = true;
           this.request("ok");
         }

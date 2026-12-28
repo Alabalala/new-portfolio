@@ -7,6 +7,8 @@ import MeSVG from "../ui/MeSVG.astro";
 import Text from "../ui/Text.astro";
 
 const { t } = Astro.props;
+// imported like this so that nothing of it ends up in the build
+const HeroPanel = import.meta.env.DEV && (await import("../dev/HeroPanel.astro")).default;
 ---
 
 <section
@@ -84,6 +86,8 @@ const { t } = Astro.props;
   </div>
   </div>
 </section>
+
+{HeroPanel && <HeroPanel />}
 
 <script>
   // Every few seconds one random badge catches the light, like an enamel pin. Hero on screen only.
